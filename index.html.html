@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puntos de Contacto Guatemala — Junio 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#E8251A;--red-dark:#B81C13;--red-light:#FDECEA;
+  --baz:#1E8B45;--baz-light:#E8F5EC;
+  --itk:#1A3A8F;--itk-light:#E8EDF8;
+  --cdt:#7C3AED;--cdt-light:#F0EBFF;
+  --bdr:#C2410C;--bdr-light:#FEF0EB;
+  --sidebar-w:232px;--topbar-h:60px;
+  --bg:#F5F4F1;--surface:#FFFFFF;--border:#E5E3DF;
+  --text:#1A1A1A;--text2:#6B6B6B;--text3:#9E9E9E;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.sb-logo{padding:18px 18px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-mark{width:34px;height:34px;border-radius:9px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-mark svg{width:18px;height:18px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round}
+.sb-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;line-height:1.25}
+.sb-sub{font-size:10px;color:var(--text3);font-weight:400;margin-top:1px}
+.sb-section{padding:14px 16px 5px;font-size:9px;font-weight:600;color:var(--text3);letter-spacing:1.3px;text-transform:uppercase}
+.nav-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:1px 8px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--text2);transition:all .13s;border:none;background:none;width:calc(100% - 16px);text-align:left}
+.nav-btn:hover{background:#F2F1EE;color:var(--text)}
+.nav-btn.active{background:var(--red-light);color:var(--red)}
+.nav-btn .ico{font-size:15px;width:20px;flex-shrink:0;text-align:center}
+.brand-btn{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:1px 8px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text2);transition:all .13s;user-select:none}
+.brand-btn:hover{background:#F2F1EE}
+.brand-btn.active{background:var(--b-light)}
+.brand-btn.active .b-label{color:var(--b-color);font-weight:600}
+.b-dot{width:7px;height:7px;border-radius:50%;background:var(--b-color);flex-shrink:0}
+.b-label{flex:1;font-size:12px}
+.b-cnt{font-size:10px;font-weight:600;padding:1px 7px;border-radius:8px;background:var(--b-light);color:var(--b-color)}
+.brand-btn.active .b-cnt{background:var(--b-color);color:white}
+.sb-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.6}
+.sb-footer strong{color:var(--text2);font-weight:600}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:var(--topbar-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 22px;gap:14px;flex-shrink:0}
+.topbar-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;flex:1}
+.search-wrap{position:relative;width:240px}
+.search-inp{width:100%;height:34px;background:#F2F1EE;border:1.5px solid transparent;border-radius:8px;padding:0 12px 0 32px;font-size:13px;color:var(--text);font-family:'Inter',sans-serif;outline:none;transition:border .15s}
+.search-inp:focus{border-color:var(--red);background:white}
+.search-inp::placeholder{color:var(--text3)}
+.s-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text3);pointer-events:none}
+.cnt-badge{background:var(--red-light);color:var(--red);padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:20px 22px 32px}
+
+/* STATS — bigger */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 20px 18px;position:relative;overflow:hidden;cursor:pointer;transition:box-shadow .15s}
+.stat-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--c,var(--red));border-radius:2px 2px 0 0}
+.stat-n{font-family:'Space Grotesk',sans-serif;font-size:44px;font-weight:700;line-height:1;color:var(--text);letter-spacing:-1px}
+.stat-l{font-size:12px;color:var(--text3);margin-top:7px;font-weight:500}
+.stat-logos{position:absolute;right:12px;top:14px;display:flex;align-items:center;gap:5px}
+.stat-logo-img{height:18px;object-fit:contain;opacity:.65}
+.stat-logo-img2{height:16px;opacity:.55}
+.stat-logo-sep{font-size:10px;font-weight:700;color:#ccc;line-height:1}
+.stat-sub{font-size:12px;font-weight:600;color:var(--red);margin-top:8px;padding:4px 10px;background:var(--red-light);border-radius:6px;display:inline-block}
+
+/* CHARTS */
+.charts-row{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:20px}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.chart-ttl{font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px}
+.bar-list{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-lbl{font-size:11px;color:var(--text2);width:80px;text-align:right;flex-shrink:0;line-height:1.2}
+.bar-track{flex:1;height:8px;background:#F2F1EE;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bar-val{font-size:11px;font-weight:600;color:var(--text);width:26px;text-align:right;flex-shrink:0}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.d-legend{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.d-item{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2)}
+.d-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.d-num{margin-left:auto;font-weight:600;color:var(--text)}
+
+/* TOP 5 */
+.top5-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.top5-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.top5-ttl{font-size:13px;font-weight:600;color:var(--text)}
+.top5-badge{background:var(--red-light);color:var(--red);font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px}
+.top5-row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #F2F1EE;transition:background .13s}
+.top5-row:last-child{border-bottom:none}
+.top5-row:hover{background:#FAFAF8}
+.top5-rank{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--border);width:28px;flex-shrink:0;line-height:1}
+.top5-rank.r1{color:var(--red)}
+.top5-rank.r2{color:#D97706}
+.top5-rank.r3{color:#6B6B6B}
+.top5-info{flex:1;min-width:0}
+.top5-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top5-meta{display:flex;align-items:center;gap:8px;margin-top:3px}
+.top5-date{font-size:11px;color:var(--text3)}
+.top5-m2{font-size:11px;font-weight:600;color:var(--text2);background:#F2F1EE;padding:1px 7px;border-radius:4px}
+.top5-fmt{font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px}
+.top5-btn{padding:5px 10px;border-radius:6px;background:var(--red-light);color:var(--red);font-size:11px;font-weight:600;border:none;cursor:pointer;transition:all .13s;flex-shrink:0}
+.top5-btn:hover{background:var(--red);color:white}
+
+/* TABLE */
+.tbl-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.tbl-head{display:flex;align-items:center;padding:13px 18px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
+.tbl-head-title{font-size:13px;font-weight:600;color:var(--text);margin-right:4px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2);transition:all .13s}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.on{background:var(--red);color:white;border-color:var(--red)}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{padding:9px 14px;text-align:left;font-size:10.5px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;background:#FAFAF8;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 14px;font-size:12.5px;border-bottom:1px solid #F2F1EE;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAF8}
+.fmt-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
+.fmt-logo{height:13px;object-fit:contain}
+.m2-tag{display:inline-block;padding:2px 8px;border-radius:4px;background:#F2F1EE;color:var(--text2);font-size:11px;font-weight:500;white-space:nowrap}
+.maps-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:6px;background:var(--red-light);color:var(--red);font-size:11px;font-weight:600;border:none;cursor:pointer;transition:all .13s;white-space:nowrap}
+.maps-btn:hover{background:var(--red);color:white}
+.tbl-foot{display:flex;align-items:center;justify-content:space-between;padding:9px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text3)}
+.sect-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);background:#FAFAF8}
+.sect-logo{height:20px;object-fit:contain}
+.sect-name{font-size:12.5px;font-weight:600;color:var(--text)}
+.sect-m2{font-size:11px;color:var(--text3);margin-left:4px}
+.sect-cnt{margin-left:auto;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:var(--sc);color:white}
+.empty{padding:40px;text-align:center;color:var(--text3);font-size:13px}
+
+
+/* ── TABLET ── */
+@media(max-width:1100px){
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+  .charts-row{grid-template-columns:1fr}
+}
+/* ── MOBILE ── */
+@media(max-width:680px){
+  body{overflow:auto}
+  .app{flex-direction:column;height:auto;min-height:100vh}
+  .sidebar{
+    width:100%;height:auto;border-right:none;
+    border-bottom:1px solid var(--border);
+    flex-direction:row;flex-wrap:wrap;overflow-x:auto;
+    padding-bottom:4px;
+  }
+  .sb-logo{padding:12px 14px;border-bottom:none;border-right:1px solid var(--border)}
+  .sb-section{display:none}
+  .sb-footer{display:none}
+  .nav-btn{width:auto;margin:4px 3px;padding:6px 12px;font-size:12px;white-space:nowrap}
+  .brand-btn{margin:4px 3px;padding:5px 10px;white-space:nowrap}
+  .b-label{font-size:11px}
+  .main{min-width:0}
+  .topbar{padding:0 14px;gap:8px;height:52px}
+  .topbar-title{font-size:13px}
+  .search-wrap{width:100%;max-width:200px}
+  .cnt-badge{font-size:11px;padding:3px 10px}
+  .content{padding:12px 12px 24px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .stat-n{font-size:32px}
+  .stat-card{padding:14px 14px 12px}
+  .charts-row{grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+  .top5-card{margin-bottom:14px}
+  .top5-row{padding:10px 12px;gap:10px}
+  .top5-rank{font-size:18px;width:22px}
+  .top5-name{font-size:12px}
+  th{padding:8px 10px;font-size:10px}
+  td{padding:8px 10px;font-size:12px}
+  .tbl-head{padding:10px 12px;gap:8px}
+  .tbl-foot{padding:8px 12px}
+  .maps-btn{padding:4px 8px;font-size:10px}
+  .fmt-badge{font-size:10px;padding:2px 6px}
+}
+@media(max-width:400px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-n{font-size:28px}
+  .sidebar{flex-direction:column}
+  .nav-btn,.brand-btn{width:calc(100% - 16px)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    </div>
+    <div>
+      <div class="sb-title">Puntos GT</div>
+      <div class="sb-sub">Junio 2026</div>
+    </div>
+  </div>
+
+  <div class="sb-section">Vistas</div>
+  <button class="nav-btn active" id="nav-dash" onclick="setView('dash')">
+    <span class="ico">▦</span> Dashboard
+  </button>
+  <button class="nav-btn" id="nav-all" onclick="setView('all')">
+    <span class="ico">☰</span> Todos los puntos
+  </button>
+
+  <div class="sb-section" style="margin-top:6px">Por marca</div>
+  <div id="brand-nav"></div>
+
+  <div class="sb-footer">
+    <strong>Red Nacional GT</strong><br>
+    165 puntos activos<br>
+    Datos: Junio 2026
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="search-wrap">
+      <span class="s-ico">🔍</span>
+      <input class="search-inp" type="search" id="searchInp" placeholder="Buscar nombre o CECO…" autocomplete="off">
+    </div>
+    <div class="cnt-badge" id="cnt-badge">165 puntos</div>
+  </header>
+  <div class="content" id="content"></div>
+</div>
+</div>
+
+<script>
+const L={elektra:'data:image/png;base64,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',baz:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApEAAAEwCAMAAADYXdovAAAAzFBMVEX////u7u4AYkJ3d3m0KS3t7e36+vrz8/P29vZ0dHZxcXMAYD8AXjybm5zq6up7e33k5OSIiIqCgoTNzc2rq6ylpaa8vL3Dw8Te3t6UlJa2trfV1dWzJCiOjpAAWTVpaWtqmogWaUuwyMDc5OF+pZbo8e7IdXe8zsfK2NObua43eWBFgWqyHCC7QkXOiowmdVmMr6Lr3+C5ODzGZGbBVVjl0dGxwLpSjHfdvL3UnZ736+vRhIZgjXoAUCUvblKAr6Dcra+wChKmy79up5WhuQaaAAAgAElEQVR4nO2dB3fbOBKARTkiSBWqd0urGjUnllNOKd4ku/v//9MBrMAABDmi5NgO8d7t7ZoaAhh8HLTBoFAQEykZfLLEp6b41DDFx5bwuESAsKEXNnTCBVG2BIRhwfTCoFYFfa1ElUDhpFphVFIq6ISTaoVTSUJD62uFUgksWEJDwwQKCjWYE5kTiVUJLBgRnz5jIrXCOZGJtcpCJLJWOZGFnMjkWuVEygXNe+2XSmTea6OFcyITa5XbSLmgOZE5kYpavVgi9QXV1zInMu+1VQXNicyJVNTqxRKZ99p5r61IuY38I4nMbSRaOCcysVa5jZQLmtvIl0pkbiPRwjmRibV6tTZSSFCDjvBUVr9OuGCIj7MIO5L6xaTPGRIJaqVXiaT+y6nEKWiFYcFAnaFKMtVKnzNKJbCt9IjR52KyTDGBx/qnOGFLK2zpha+Yc4KwqRe2MMIXLVgmjT1hzgnC7ocWMG3IH5r/zIj7VsLPwZDtgycciGqEmazyQ+M+tpiv1PD+IffD/Mtlc2zw1ZYNFy+bUCsoTKJH7H9QmK+VSiW6WpklXt2qPp5XGSxYqSS8XKWSqGBxKvELpqgVp7KYjiB4g9y98eouZRyMaEcbJhhDXXJ8BgYj+pGhgkg+6YesSbWCKhEfS22H0KdMpPgYCOtrlW28i6pVxikA8uc6DeZEyrXKicyJdFNOZE6kopY5kTmRLIlPcyIVtcqJzIk0ciKVtYLC2lrlRKp+rtNgTqRcq5zInEg35UTmRCpqmROZE8mS+DQnUlGrnMicSCMnUlkrKKytVU6k6uc6DeZEyrXKibwqkSpniYsJy54W/FPZ00InjCJShooqlURwXIHI4O0JwlmIVHhaCI2BU4mBaegswpRIvZMSzvXqisLX9NtiwtZyu9346X//Y//cemm5XK7XVvy7tbWyuKfWmqblkr3Ty8RN7r/SzJbrZ6cSzeMrCsvukiUhweev1mPXWW4Wu9VpP69MaSrSdE/Tfn84nR4fH2er1fG42zF0tsuCWeBy13rsWuvldrNY7HbH1Wo1e3w8HQ77PX1vsTivsnz+/vvv6fwwO+4W22Xp1Xrs6oWf8akGQyd8/VMNtCctLSmXx9n+vkhpqVYr1ShNq5Si+Y8fFNHZ7CcjiFk1V2OSwkyT2cLF7ueMIrj/8WM+L1am0asqNNEXTivz/WnG3uQEg4T8nI0i/blEBjUm1nr773F2up9TbipFLlUqHkwMp2mleE+N24J17g0qxSQNh3XIi92MmtpidToN8BNeQt9C3zrfP652mzXtsoSCgXLlRMoF/SNPfrkvpEbu+Lj/Ma+IVHJkMTD/nlIwH2mPzkg8rh73c/Y3SmKMDMVxvj/MdpvtWlUwUK785JeU1x9oI7mCUWNJDd5BspXQ5NEunWL2g5pF3Q8ZwkXWT9NZTIxKchupSLmNFAtmUiqp6aPznRizF3XFGhiLrBMvHmhHvRRWZZ8NkbmNVAnrC6qv5TXPa1tGg/Xg91pTqaeVGkc2hzFIQtuBcuU2Ui5oTqSrEjoVpuPK1WlfRENZoVPqx+OGTn9IokpyIhUp77Vj1V9aLre72R6J5GHF1hrTqSTvtRUpt5Gx6icmoUTeI23kfrVYmkHdni2RuY1EC/9uIollbH7SXvuMkeR8f9ot/SXw50pkbiNVwvqC6mt5VSINUlpuVvfV2GXGhETl5ofddklHks+VyJdjI/XeJ38GkSbF8VCcnjfR9lOlOp0/7jYNvRvXn0FkplvoJKjEp1gitV5JF/SHykQkrNVm9TjPhqMP5XR6/7hbalUCynVBIrG+gPqGxjgSyjZS39AwAR9cvY2EPrgi/bL3n1Y4we0zwTlYfJrgWZxQK+7JcneYn7kMqYKyWpyfFuvYgumtCdazOJM+Zf8RhD4z1Qq4NEleXnqXJr1/mSjsSJiIj/X+UHGx0dTCwGsO1soSc45xfGtsd4eErZqINcmhIu6H078rs8XAUeszQSWgVkBYrFV8bDRlWyWpRHys9wXUU5KAWB4bTfGVuiLL3epQnaa0fZX5Ybafp5z4VKbV03HhrVFq9Zmfakjzc50GXwuRxFhujqd5WvPItgg3y/Vyd7qPdRSCIhU6pGSTb60+cyLT/FynwddC5HYx+5F2u9A1eFv3DeZ6czwwx8l0UM7Z2rlWnzmRaX6u0+CrINLaIrCqFPerDZ/3ksGcciJExwSn3VIoeU5kTqSoQXO9mO3TroNTM3c4btcg5/VmtS+mfkPxsNquo9LlROZEChrc7k4/Uo4eqYkr0qGgEzMITU91dT+LOu+cyJxIToPb436ebgnHXe4+LbaGYoGX1aq03e3/Ttnzs4n6abdOU6ucSNXPgfq1tXxJRFqb2X3qbWsK0WzrKH0nfL8Mstw8ztOurNOp9361NRNrlROp+jlQv7aWL4fI9eKUdjWR8Xg/2zhhraBKgnc7i1lqJunMfv4fHZLmROZEMgUu/z2l7q5pfz1fbZwwe12UFTrxnqdcY/fs7mItHpbNifwTibSM3SH9WQU6fvxv7PCv1obucTaz1ONJd+7+L+F2fXMi0/wcqF9by5dA5PJ4nxoZysz9f2tRYwmRqIzCEtF3V6rT+10jXiU5kUiXpmxRxC7poZeSSDonniN4rNyvltha0Zy3s/RjgiJlchEcy7lobLRsHvwYIrM6EuoLqvfyMhNspPhUspHi4yw2EgqrolRwye0ZibHcHSqpvcLpOG+1Sa6VSiXWAsVk5bRbqmslvloiEhQMpc8E4UwNrc9ZQgzGToMvF5Lk4qgVluLFYYSlC0hBtbIIWyyG1HqRem/F3V050fkMOatWhCwXh5ROGG5e89OGInFGrYSUSfiSDV3QPZWEwXeG8iFHH97SWu+rnvyS+nhjgZjPFCkjO39+fd6N76SxO8wR41U677YklTzlyS/MaA17zkbf0DD9CWcRDWu9OaW3j8UK84gIvuzziKRpezykP8lYmRZnWwuYovwsovE6zyISdrAQMaEpHo7b1OqPVwlxtqt9erNcqf5YbZdi611SJS/1LOLrs5EUjNl9+nlGUVwQz0Ck+ynMEKa5WtyvtoRvv0uqJLeRz8RGkuUxtbsZo6J62qzFnM8nkiY6ncLkXjkE0259rc5QSW4jnweRqAUf2nMedmtYqyxEUuH1EdF1UztJp1SJtTpHJTmRz6DXJg5qYZDOsH8yj5xM/ZtcK3O7Sr/b7U67t8Go4ZIqyXvt308k2aLMU2V62JiySjITSf+226efWBUrlf3Rn+FcUiU5kb+71yZkgYojNa38DNxoL01kobD8DxNCqDI/bNwZziVVkvfav9lGlran1OcViu6MJjpqkKVWccLbA2L4QIsz26pqlUElL9VGvpJIVNbyOMfENaveH6MTXVewkTStf/7AmMnpficHmsiikhcaieq12MhN6qNYLo/F05Z7/3WILJibE8pMFh+3l1TJS7WRr2Icae5wBnL+UzjyeiUiqZn8D7ESRc3kj38vppKXNI7U/vx32kitm4bOa25z+BthiyrUQAKVXGMcGRQNM9mq/C2aSX3Ol3SWuCyRWqNHQdAmU//4BaTlDrH6540gn67S5nKFMt/MnffJCnetlKDepAtI9XHYyAWF5bCYYhA3jHAQrY8ddEHsJBcr1f3GKuhug5VqJXtba1UC3l0gC8zaZNFdL/ffkXDTLCwYaAyph9IKJ4RlvKDw647WR5a7PXL2wNZ89DmjTzXoakX/tEVNcCpsq9v31AQ5/4nnbF4YkaXNDBXLvrrfWbIGr01kgRzvUaUsrjznuJzIQIO8+rW1/L1EUgN5wMRrrhQPW5UGr05kwdrgClo5LdiBxZzIUIOc+rW1/K1EkuXqHhM/vDpfBbs0+pwvTyQ7roga7Rbdne6cSE6Dofq1tfyNRBpk84i6Dak634WLkPqcr0FkYY3cUyrOtiQnktegn54tkc4ONTajQ8hNlIE+56sQWTAXqAJXqvuFPNcWXp0TKdfy9xG5XmF6QWpMH/n4y/qcr0Mkds5NjfoRBFPNiSw8WyKXM8waHwVyJTSuPudrEUlLjUKyMhVLnRPJ0vMkcnvA9diVo5i3PuerEVlY/0Td5VThPOZYyoksPE8ikX4VtPtbaDX4dEQWCjvUYKNYvd9wwjmRhWdJJNLQFCuHDXj1byTSXOAulKfmPcogJ7LwHIlcznA9X+W0JXoNPiWRxNjgRhyVSjS/eZVEKrbBhccJLk2X9YfSvjtGeIudHZy2CY5vCk8LIWcskeK7ZeHtCTkrmwWDyQSoQGOgiEQF3EMLi0gWiJhAoCpT/9gSn0oxsrRPUcLpct6ccBayOCtZ8rtRKkmoFU6f7H1r3CoQs/JX02fKWmXKGT4GOENnKvgcXCULPzT97aV6rySUP5Ty9tIGzhWyWPnhj8L0F+SCa2qRHrsYlXhr3uRn+ihqrBbT+0XJkPWZcO1vgi9gCSEs3XGrqlVszq/4VEMDu09zv/Mz0dcqIZyvUfr28PDw+fNn+s9vUtuhVOLvCyK3FIts/wY/BRAfP+NTDb+PyITBiLaWtGCN4w/cPHW+CzR5NpEmJfHX1/ff3779+PHj27ff33/9Qsk8WyXBTrVxxK0CVfa7Un7yS1XQ32cjLVKaoTwrGJDhO1BEhgX79uXr+4/vPrx5c3t794am27vb2zdvPnz6+PXXl29JwkqVhL4TJtJKVuY/iX4GltvIZPVf1kY2cBuH1KwsolfgbSR5+PX904e7f+5u38B0d/fPPx8+vf/yzUKrJPLmMXcoVzo6mPwpD63FlwN95jbyukSuccuQdAy54NSIJfLbl/efPtwqaAzS7e3th49fP5OziSxYO9T0hk65V/DagpzI39hrr7FddnHBvwBDpGE+/Hr77vY2HscAyjfvvv/6JlY6PZHUSqIWgWjHvRLByHvtwu8jErmER4HcCe9GEEmcr5/eJOIYQPnh4y+DbwAEkYUCdju0OBMKnhNZ+G299vqEWoak5gQEh0hNJHn4+k7TWSugvPv4pRQ1AYrIwg5n+CvTGe+e9kp77ZcQiYqOIXFAFo8g65REEuPLRxSPLN3dfv8ce6+nnkhrhUSycuTjCj1XG/nqI1Gtse1WXUmH69Op/+H9mzskj8xM/vPuVxAkF0ck/daQxr/IIflKbeTzH0eiDcn0lHRnnVr95MsntIH0mbx965tJJJFmaY9G0oyExZeDd+fjyCsRaf3ErUMWq4+lc4gkD+/vzjCQfrp7540mkURapHFCjkiq4br/6yGS32DXBI9hu+mxwWMM1R56sAEf7MOrhKM9eoVPAr+B7wtbyNF/sXoaKE53C9VStt3n72cayMBMfn1gzn4JtQJPrRJBntDgtqLMpFoJjRXjaRE0mUSk0FgqTwuuWrI+UZ4WPL9Ec3sp+yH0wbX4h/J3R/iHauEoe8WdrHzZvKfWAreOXKy6Eb013zSRc7bYlOZtFh4Zkh/eP7Cc09SKUwkhmz0SyWAzKqFWhH94VltFJVcJc9UqQGERMvAYd9Ws5FqMEtZa7zNuM2bB7pFAegdT0Ff3fv6YEUiK5Jvv385RibnAbXGzYxpEVSu9Pq95mzFKOOupBrCdoRO+wgWkG5z7Ge3gvUNeqGk9rdWXd5mBZB33x4fEUw0qlSA3b2g/sCVJPuTXjCebNTwy8udAg9paXvuczRbZodGZqKVQf8K5EMOik+zsQLLV8rcPiedsFCrBriYUp6elXKsXes7mRRG5fMQBWSwGexo4Ir98vAiQLH1/AO/W6jNQyXKGI7JYXTVyIlW1vC6R2JVxOs0OonhjiCQXGEMG6VZCUqvP6DwbtjOYH3MiVbW8LpHo4VV03B5BJHn4dDEg2VjyPUKfoUrws5v5Dh6hyomUhC9LpPk/pIWsVCN/HwSRjbcX67JdJO9+CTrT6pNTyRE5QKneb/XU5ERemsg1cppN++zIMQZB5NcLWkgXyXefU+uTj9SBXCgvVvcgclpOpCR8USItpA9CsbLnroJJTST58uHCRL65/fgQv3gcH80Iu9BVnB4x+syJdIXPJ9LEbh5WhHBTqYl8uMy6j5Du3kdXuKcn0kSecgA1zolUCF+SSLTFqAgu/2mJJO//uTiQdHbzJVKbVp+CSrBeoLTfFi4Iy4mUhC9I5PoRu0C3R0RaDFVCPmfyrohLd5+i7LX6BFExkUtAxYroUq7Rp6SSnEhJ/XoNHjPMs1lKSWTpckvjQvrna6g3rT6BSn5ih85zvtZ/CpGYfW1Y0LOJ3CJX54rTk/judESSX1fhkc23w8kNVInYGOBwIdZICj1DNg9+DJGX3ddOdMzQafCqLiHRY6yvf7E6X4rvTuXocsnNGojkdyeVSsBHukV2DUU+UnnS+m4alZwnjEXskoHXniTkm4GddRYrO5Ly3ULBfn24EpBsUbJwhj7JCjuS/LEwsqo7TUtelBKAc1IoNfFprA95rBs4n84U3hyw05rDMt1Ns0GtvD9+u5qJpOmrpVJJ0m2wS/TkhgVsFWoV19BZovVlu/b3GZ+zSee06KyQQFITme6mWVCwXxdfHI/S7advKpUk3uKF3UysFI/hK7QNnZ9FVAnrCxo8WOBCNLFpjQXH1mmINLOeY9AS+eGrsu1AuSw46F8fsEPo/SIU1jZ0TqRCWF9Q/+9L5OE8SuRGmu2lIfLzJfzG45H8aKnaDpRLIrKwQBJZrM6cUFjX0DmRWOEAqgXSB42aSPMsIt9fE0hqJL+o2g6USybSQh7gpv32phQIaxo677XRwj5US6wPTGW6KJxD5LcrrY4H6e69qu1AuWQiC4u/cfWnX6QTCsc3dE6kSlhfUO+vO2R7FKczUjiHyC9X5ZES+fGbou1AuRRErh+x/XZxUQqENQ39Yoh8ykhUKWwkehTpe8AAFSUTaV3aL1JKbreNJ7KwwAJZfVyGwrEN/ZQ28lVFosI6odHmWIfCsRpUEPntsq7jinT7VdF2oFwqIvHjlh+LUDi2ofNeWyWsLyj74xLfZXkxR4CKkon8fMnTNcp0pwgokIZI84hVgT/d1jd0TqRCWF9Q9kdsTBW2XRMKx2tQJtK85vK4l24/fT6LyMIWGceDjlw2oXBsQ+dEYoVdqJCxdNnBZRIKx2tQJpJ8vTKPbG/7y3lEEqzrbnG6IkbeayvyymojyRK7FlkpbgJhnQZlIr9dc8PGTx9+mWcRWVjg4pO7vk/GS7aR2m3whHsR9cIZPS2sI9pEBucPQc6JnhbXXo1k6fa9hfS08KFC+1sUpzvrN3paYO9FhK5C0j/Pfiw/5x8kSKueYw/XFKfH6N2xZZaLZprXn9hQIt9+O6do9N9W6C/zAJsZqDm2MeR/F8qs+A/5tUiMgH8Z8gJSvdXLdnup5NK0QbZDsXK/8PKA12ElmWPjIsHQEtLdxwdFV6pViadPgnYQLRaXF3UkVN7cm5aSBOHSCzpng/VXDdeG5TXapFMN159qM2eLz7hTDYE+0XF3qSZ2f8w5G20tL0pkYY32+qmsSupaJRL59c0TEPnpTCINBz3brj6aCWcLciILaCI36MMMP3YxtUoisnT9xR93+edMIo0jWhX7bU6kJJyVyB3ad/ywjalVEpHOdV3RAiJ/nUvkBr1IXlzkRErCGYlEx3QoVoJh5KsjcnnCfp3VVT6OlIQzErnE2oVicRW4Tz9PIj+cT+QMq4rqaQ30mROZlcgteuw0371WIp3jHElk5X6pb6ucyAKSSIJ2RKvcb4LiPU8iz++18cffKvOFIaacyKw2Et9RuZdoKGv10okk+KlN5WduIy9MJH4wf1qeTeQTrf6Qc4nc4tdmZ0CfOZEZiWygJzbV1TJ8N57Ip1ghP3s9kk5t0GvkB1GfOZEZiSRb7MipWD3G1up57CKevWfDAnugbeR+oG2rZ0Qk2OfG7aGTCwprPS0I2n28WDxGb3iOnha3eE+LUJMGnsj7raDQizoSmhcULhX0caxwYa70wlkCbJn/YqfaxeIuygCZs/VE3mjWuQHLrCN6A2u+EV+OyzlTQxOMsOQuCfphKTaa3vRrhROCEOqF0Ys/RT4yvD4uo8KH/Ck8dr9/S/Qhj1UJ+tw6JVLb0Alrb1o38ARhKTaatqGl9HSnGvSDOyj8MxORIOcEIguFb9+f4FQDi9inbzv1qQaWziBSvLohaRSvb+j8nA0lEt1pn0+kWbCuvyB59skvN+GJLEIb+XLO2Qi/fzZnEX9ih/KZiHzOp2PddGki87OIKmFtQZ/WRl45Vh9Ld28fnhGRuY1UCWsLir0pNiORD1ePsnL31cyJVDS0lJ5rJCr8XLvI3eYCVJQmEtWVibw9NxKVrw786g9uZqNvqz8kEpW2oOesR0bSQEVpovVd7aIGL919Oi9an5+wAckVqz8v1EY+m5kN2j2yWOUuTwUqSkHkNe7oFIj8rmo7UK5YIk38ucx7cKdPPrPJaCOX+H3tVZQBUFGqqM9XJfLcqM9+wh/xqO6BQnMbmZHINTq0SJW7qBKoKFVk/Kuu/3ghds8mEn8/QPWghSonEi+M9488RP0UUFEaIq1rXrB0++a820OCtMXeMlWszDJ5p+ZEysIzdBtw90sDFaW6YemaPpLsGjpV24FyxRK5QY9hKkfw7hdKpMRFNiK1TnYJ8SPx52x+ROsdhlaD8r42Sw/XNJLvg1voxNYB5QIqCYk0/8UfgwOLP6h9bcl3LRuR+oaGKcExAzzVu+/AguJ8f8BjdEiL4nwXvuIcRxfrekcbAhN5rjsUQUd+rtxvxVfDnHG+P7iGFp8m+v5kuac25SW3RF2tBJ2Ij8kZ57Vn4UGbc7zmrugkefvdIeeoJNTFI/7Q0Rro8yxHwhh94nzX9MIGxsHXSHADl081BHLe/ymFw/wVPuRGVLhzYlocQrfpcxymWTyqK6UPn4lOJWGK8SE38BOb6pHzyWdqjfUhNzQqKcXoE0RWlIWF50k+5CKgz/WczVlxf/abmFolnrPx/uxcyUj+8z3Um1afcYM7svhxxjAS6PP5nrNB/lynwesSecYdBcHZr/OINMiXf64B5O0HJxuRxgqnCG8lDOgzJzIzkeYjfo08plYpiTTI22sgefsrUptWnxeMH7mCXOREZibSLOzw+xR+VIuzibzG5Obu7beU+oyLsbtB718VF3mMXVk4M5HrMxbhshFpkF8XXya/ffeZ05pWn3FEHrG+otUfWfcnciKVGkRfsDRdqWuVmkijdGmHi9sPX1LrM4ZIB30X39+7nEiFcHYit+hbM/Zet30+kcaFnclv776m12cMkfjw1/N1TqRCODuRhRkaSS+EZAYiLzuUvL196whZa/WpJtJBe+tOjzH6jFVJTqRK/QoNoq1DdbZU1QpBpGH8uuAhsDt2Y0hqfaqJRF9nXN0vY/QZq5KcSJX6FRq0sK7TlR+LkqJWKCKNLxezkndvAZBnEOnskPF1KxV3fz8nUhK+AJGFLXbdo+IayWxEkktZSWohpVVWnT6VRC6xy7L+5ZA5kZLwJYg0sWuS1EgqaoUj0rQuEk/g9u7TZ3ndX6dPJZHYK+jYxSGx+oxTyTOK1iddWvdk9yI6+ttLfdfBNXYFqDprGPK9iGLBkqPL/XqXecZ9Sy2kVCukSpySMcAu/Uxn/luAPrOo5LL3Ioo5l6S7Y7MEXssU8i1VztZmjrOSlcqikLlWFsk8lqSz7M9Wdn0WjsjLtav7rXW+ulO25EUpATijfMgVLk06YejJfZZwCXsDW3W/xvmQKwwXc7r4eJeFydvb9w8pVAKeyj7kS+SNztUfwbaV/sb3JB9ynLC+obE+5Noh1u87ixgORpZYx5fpz/PO2QCVPHzPgOTdh68PJFkliedsTOSKbGV+bITC2oZ+KedsniGRBvaeAhbNAajoHCLJw9c35w4m//n0pZRGJYlELpCHjfz1WE9Y29A5kQphfUGjR1jXl+phqZ/DpiKSbd+c13Pf3X1/IKlUkkAk2SL77OkpAvK1EPlsIlHxDjkbbMNwlkKlwZREGoR8fXeLZfL2zacvVnixThYiyRK50CB+itqGziNRqYT1BeULtUBayelM+C7PJZKZyfcfUHby9vbT14co8yxEkjVy4Ye79IwlfUO/GBv5bCIIiENBJJKV6o5Xw/lEGsT5/P1Dajt5e/vu64PBZZ2FyNIKOas5bIS21zb0i4kg8DxtJE0bnLsBd4+sQoMIIlnX/fn7pzcpDOXt3RtqH/W1QhDprFCTmkr1cSu+XN/QOZEKYX1BRVk6pkI5Uld5JDMRyYQffr19Rw1gPJXs0afvv75hr68A5eKElyvUOmy1uAIHtHMir9pr07ajTYQxk5X7Y3RNYlYiC4VvX76+fffh9k5BJf3jmw8Ux88GWiWxRBIskPc7Sx07Rlur1G31hxCpL6hUy/VuP0W0UmV+DGaeFyCS1ubb56/fP757c+em27sg3X749Pb9r4dv5hkqiSVyucIsRFamp42Z6CST28hLE1kwt6cqwkxWirOtWoNnEckqRKn88uv9248fP72j6dOnj2/ffv31JaQRrZI4IjeoIUq1OFsq2gq8Oyfy8kQWmJlEOB5UqvuFo9LguUT6ws7Dw8Nnluj/O7DhL0DkcodZWagWTwu3iK+HSK1XEvAvk4hEuDSdFYwHCJtb1Giy6g4mpXg6sFZ6lSjV77mxKNoOVSunIAkbBqqK9Ks7+oFcs93cm0lYX6sExAoWJpmoX18zeSUxzfUC03VX5tSASJV4brXi/2DsDoghZHU+W6zj3vXbEq4kKAdf+VvBCF/Ah1wlvNzdT1MzWane/7eWCgZqpc85QRjlbZ0wATYLy1n6OXalOj0sogWFi0Y4TqiVdqiX4IX4sk81qHN2Fvt56vFkZUon3YZQ8GdEpFAsYzurpF5OqFbnjxu+Xk9JpPjqP+mcTUzOZPnvbJ7aUFbpWGurabvnQSQpbVb3qb+z6nS/2ji67ywnUhK+IpF0qrimE4Bp2gasVvarLQlf8QyJRPFYme0H6M8AACAASURBVE4Pu6WZEA9ZX6ucyMJFiWTCbJIznaa0lNXqj9PCnx0/OyKJ5exOKcchdPA4Lf63ZQdg9ScscyIl4WsTydL639l+Tk1gisasVP+erzbLUqIGn5pIZ7yYVf5O8WFVaCreH1YbXzgnsvD8iKRpuTie9vOK21xJhnJaPB0Xy4Z0mhNVK6iSLESWltvFap88+nBrN58fZrtNdLFZTmThWRLJuu/tYnba31MzWE1o28q0Oj+tdktLeLs+52sRadKx8HF2KCaMOyoVVqn5/Wl23CzX/LtzIgvPlEiWnCW1lbPT4Z6OGKtTRmYMmrSBK/Mfp9Viu1wHWehzvgaR5nq5OT7ufxTjzGOFgVh1v7D5/jRb7cZLR97hEV6dEynX8jcSWWIbe0ZpuVnsjjNK5n5OU9jhhYn+99xN9/vTf4vgHkV9ztcgcv3vf4+Hw/5+HhbT75m95JXwcHqcHXeLzdYx3ClZ0jkxlD5zIgtXJ9JTDm27JU3b7Wbx7253XK1mXFqtVsfdbrfZbrfL5XodvESf81VspGWtWSk3m//RQh5pMVespCv2r7SAu38XbhGXSyfYPjdyIgUNhurX1vIZEMkX2w3/sXbTMkhrx3Ge0S6iRafaLAWlWwcxSlQFy4lUaPCFEJlJg79tFzEh55xIQ+VpIb4ti3C24DE4IlHxia5IZKZgPElRgrSurZcN2QRqdVFPCwMEqoL0wyBY4lMY5kovDC8g1b87S86wVhbq3VlUIukTk7OkkivWCtUYmXJOQAx+pAlXzaLcwJE3zeqFk7pSfbUS7mQFX6m+YLjRBUpYH/3hSVUCck7wKkCpRI+YlJ7tje9ixsjxLhBOdeN7nEqQRKJqVdAJJ9UKOQVADBB+743v+uFxNiL1woZO+CmJRGkQdyIlS9yfaxL5rM/Z6ApaMMT4qODpH0HkuTbSXUmU9CkWrBAnnKZWL4XIS0SiarSD1BeT/9fxwCvyE0YQeGlElkSNBWkgFqygFk5Xq4v22vpa/e7TsVbH1qabemvS7Q+shFWAP5rIsVJz9Z747oJaOF2tTOmx48QLv2giSzX7Rps87Q7bTt5rxxBZGpaVihtdjUiz1B5N+NcD4Zc6jnR/3mgmEOmlcrnZG2jyeiVEnjWz6ak1aHeFaxIvRaTpjPvderlst9NGNH1hRLZbqYikCq7XxvF5/cG99jjmmy4PG8K7CyrhtLUy/fIM2p1hi+J4Y7fGzzHGbnYizV49HZCs+x6OY/N6JTbyDCJLnZhP2p4IU5usRJpGYzyqNet22fZ4Tz2OfFk20uqkBZLpOLKSOZEFDyrSrscR2WoL7y7IwulrZZIepZFahfDt3Vca9dkZpuy0fTU0YvJ6Jb02fhzpTJTTGjf1hXeDciGJ7P9VFlqq3ktN5MvqtQfpJjYBkfV+TF5/qo0kMdMaV1vCZDsTkYYJxgbUAL9SGxnb58QoudZQ5/WnEqn7osvCZDsbkQT0ZfakoRF+OUQKkesc9vMRhkemiYERCQsaFKPiwbaTcxaExQhwkEh4AakuZ3gna1K0Pm3BQGg6ue0c3TDcHjY0ce2ASqSztGJqwCWRGi+eUCtttD4pZ4ywHK1P39AJLk2WQRrS+ni0WaNMf/WDkoFvGJZMfJzwleqFExy1wNNLenkl1MosjHVrZ3bL0Ajrd8FhrdpwSaRnaoRxjm8Jzu0ofSY1tPifit5wMIEabU6azeZk0mrdlMsKbZe7kTD/6ov2hlf1IderXy8MfchJN55HSuRNA6ESUCuQ8wi0RauN0GcmR0JU9MPMpxrIGA4jW+2SezxpMBj3ugoDUJ7EFPSiRBo6YRSR1z1n0weWC+irLGCjr5WeSKsrzujtpgD76zlnQ/pg6aI8jLoLUhrLJsBumsq8Etoui2820gc3gUjceTZtrQy4dFauiYSWe/E544h0YF9WE6qdoE99rbIRiYl7m4LIUhcS2TG5vIjTgcMXu6Um0mC3z3v/ZrGwJgnqj9Gg6b6DOI5OWCDScbw5Jwl/pCGSnRlpDGhyQreRTER2gPbqYxGc8jC+7WDO+nHkAJrfkSCu0KdpeQdkiGUmuW2JtXJIJKh4Nyds0SwIU2fDCVosM5EO9Fop96PHtFxEGmfKNrLkDMbt/qjTrQ2bLE1q3VF/PB6UuMJwULlTTGcQpIYTtI7VGPc7NXcUW+u0x8m3eDmNcbvX6Q4nYaYNtylURJqWw35cc9/fnAzpr9sDhmUWIqFLgN0BjlR2XRD2ix3UHExaB2KihTPDea3kzFHvCRNtgFxjMO6Pul5dh91Orz1u8I0RS6Sn0Y7XkLQVqI5KlmpaRFib98Im9zKhNcpMpDGAI0V7LGpQNqLiOJLWodcdNutllvxJOvvXm2Zt1I5WzCKozP6wRtMwSF1375daiHZ3chO8g8pPOuOSJMwR6QzabJO3HImUy/UmRbkBdECYygf97hCWsTXs9gbSQhOCyEYXANkcG+BPf8lEOj2/5jWQhmKq1UZWI3worXpOIsGOSCTb/Z5EirH91hg34mrlE1lqtCVBuzmkqDX4LovQb5s1+Q1s8vqklqTPFESOAW92ixswux0o7JjKNT6v8YjSqFoqYn9qddtBqOIIKjpE571ay+5CLyHtWl18iW03+w4UDoikI9zRsHUDs2Xvqze7/TGvBlJw+t3WjVxG5vXZ7Ayg42F6Ivvgc66PHAPsrPzFL9cRn2NBAfGp3CXtv2LX4vjfcUSSRr+mqCz972bYGioiiTHoD5WCtB2HPM7M90ihTU+fk1EDvBvba8POoDzkSusSOQJERuuRzMtgWI5bt2RFLNe7AwKgMsTJgN1lj8ddVQ3rnYaaSGfcaalWpvxcy03OT4uy27Q1P66LTCKIHMNdlGHDID2grTEv7IoN0joS1PtmL37LPEpsQh8Q6bSHcSvJrKqNGCKZliaxLUmht/uBRgdNfZO3esLbsUQ60JGq3AEadGCvbTe4vJymXmV2udkviVA5wLB06Fyj11L7YPt+HZBIpxvPoyvXHIREDkZN7W+ZDvvcLCI9kZLu6m3KRV/8W3kkEdlO60hQH5u1VEQOAiKdcbeukaAdUrukrNVgNEnQUvCNkyR3WmqyeTOJJbIBv1cbaJCAySPttK0oL5LspmF7SEZQNcRJY71HBp3YSrJ+EBJpMTOgzzTw0yJOv5a8bU9tcdS3piaSwN0au2ZQLsDWSrifEBEJlzBji9VsWNL2hfKHxCOSOL1J4jv7KhvZ7sKZPJQLN9FJcvHt4eB8IqH3sy3sBBBmCMQC2PU2l5fUKsrKMB+VCCpx5Gq3xvICE/e42YZEklFinvWe5QOZ/Fs3l5uuw9UqHZGw87DtNuNi3AIVgESW4OZLbKlqxGkl/4yqsOAR6YySWbdbtPsFtTL7kwQgadcZfogp/CBsbq0US6S05TDhLS4hUiXpsI8nMs33Tj8ZHqr+X2KGtKPRCTPvGZ5IJ+lzdjttT3mN1M7Idjh8TktkqQ9fUXNPa4Jew26BcTklOS2RncI4jTl1p5qmazxSvJk5sYm1skYp5ELXYyvOYR4U/VwiIfD0u+QeO+MafN4cCHmlOxFBh4ohVCaYu09gFiDDFh35cERKwwyVjO8DNtDuOYup3LVwRMJ1WmrsXS5gAVtcD+YSmXpiY/cLveRf0clTzyWyoelqhNey+RdfoxSI2dyBoaSTq26qhxM6iUjg0gS3j6XvNdyxMUuDdrcJS0YH7xGRTkka3KvrQ21W6NJkQY/rJD12HO72UtlTSZHqPeZCZjS0xlcqZD+sFZ9kIv3lbKnz6nqjOVjCelsUNlIMdPw0KKRSr7d3nqbL9kvU42uVphemnXa4GJ/GJHAfOPRdKxWkwGtCkht40vETW/WG+dj2yIjeYNHXBQbPLpf/8pLSXagd5mxJbn4Jya41WEQ4X1hvUH2J5sCta4zNiFkcoVKWXysxFp2Ygj/DKR215ZYrDNdv7ZGgMdOEK8CxqV4iab4/uz626JvH8mDGbxTYInRkFtbKIqlApoYoSOH+urbJ7ebY4urMJfCFw21ZxVSZW6GV687HaGAfGmGje1o0uzUc9fvtcXvcr7VkwXKHRNEfUihAyNTtDT3hhrob9nYMysEyme19n0rfeLts11utump90vP31jtqhS53cOzhnT9yhcHExVtv9aRd0VRLjExw4i39qT1VufVxd9Q8kJbh7HJ9wjZz2dFuYLb70Xq6+khGoFFf0G5GaxGuRaGP661ap9enLd7uSRmwPPzzHNhTDW2EvbJvhuLJOsJGdWW2F9B3de19FJbRln2A6XzJ3xxNPdOMUj8kcqTcKKhPap1Rj+2xTtxtH6//bSjOY9k3k97AYRvofXlZxbbZMcuUHiFtCOSErde56gczHrsW7sC5WjJrih0bVbXLXTIeNidugqOnm9YkTE32LcirxrSqDeJZfWnFISwSGavsm11v1rpUo6NObeLui/FLWGNX4932gFheg7NNdXmJNTghiCQyPR60WJO+eHkpy2vQrNf6DWBNFP5CdD4UxCNRD43oH1s0qabR9sj0iZRcOd1Xj8bM2Yjqx3L3ZVuuUVWP12kVLH9UX5L79HKXpCXShC1gd8KVZ7AgyZ3Z9ojsj8IUjJA6ilVdu9wnTsNPsGst943SIHjIml5a82h1GlFrgVVttv3uJcnFzdVox3WvYCo1mNNCU/DybJdb3X4julLCmy07khUaDs4h0km1JcB6iBYDT56GjjvjMMeo7Yh09oROvXwbqRwYUzvbof0L7WEU69nMPc7NWbIDrEt3t1HDWhHijDvuYpgizES55u3keFBZ0gDKrjtpiYQ9r79J5KofrthEkSegV7j/blLqSzbwhs3oQn0aQJ92fSD6rkGt2q2eaD56/LdOR1/+i2WLZNe7Az5SM9Nor8Ztzrc7A2CZXJXA4FHBChyWyFSzDNdFhjWU7IjMD1T5toMbPXTC6ROpDEjSGjkBy/LaGJu2MSJL0kETtn7uFkCEhpVVsWoWhjzxyyx/1uW2tHisJtKRTSQJ1Q+9qcLjxPJZRL8VenIz2DcjzgcMTujYuE4wD324n9kXoGFvEL6hYHlM7mzrbFcanljlpyOWqV5RBB9iYIeRRA5Smchab+C9Nn38SGgkGZGusGpJ3R6OI6hKkukq14irfsURtYm/1geosZh+pB8Hp3pDh0iJ8HLHSmUj4QEDtt8XqaQEm3kU1g0SWfJ1JX89rTbf8PAzLndNgUjY+ZZHwAfXsAS9B8uL8mdb78uUpDsdCw7vnkekdKJBndhMus/8YxJOVAV7yczzHCxyRTZS0U/UGjxU0LyGRPYhZLTSBRWRVIPSVJiOIcPwMAGRRLJ0k3REtuHeXmAGXZWYcOm8E27zqIgcKID0ahZl2gcZMucDjkgCFpTsJpEufhGgpp8yayzZRNa9840pifTHkn5lapcgUh6YqZNdpjM3R0ekSQxnwEaCY9crHG7fhTZSHgv6u0DhayVTSCccTP2OBFk9PB4qEWnIuh6Fw7KwD5JNnZOGSGnXItzR8FQCR1RhwCgVkQPFpqjbafC1gv0GW3XniYQ77D35hFqD/068qGrQcY4mf4s4kUhqdAynMfBavFFyDGJBJ8OzxpFEE7BG0tJNbRBzWIM0XA9692wBO1Y7rHU7wAeFTn89IuWJTb0nQqXwj3PHkVKUS8pBUCuJSGkV2o5MZEQk9Py0WwOSYhwpNSQIPCMfGowlkgwUS/5l33UmUglYhrXZziTfa7cADIZ7XkmIKC98Rl6AFkvy+2qNFZTI3qmWMWj33dMk/gkR1uId4GEyOYdIR5676tbHmsJypN9FNfqdYd3m3Nu9xVVgJsL1SHkLrUsSiXQHTXDwftPqh2hJREr21ObW9kMxuKjIpsXJNrIhjR7C5T1P/RD0VvAxSESStsK91O4YoFYNOA6YWDyRpA2NsrtsAQLK8zbCrlMiiVSRcNlRS6TlnpmwwYkG6Wh/7Yz1SDj8oB+7a+VarXpdtddmT9qgoKVxhx3LSHZIGwZdvgICqH5pq90dNEkjDN5LCRJJ4HE23oU3G5GKIaodLe+46odLQ+HEFxJJ2rKjsl0PgAxrJTtiMnI4IiXP4ZYiCTMb5pJGpG+8HIzL44k0nT5bn0zyT70Jp/M4IqX9rNY4uLJh1Kkp3LS7YshY70BHYtnYx2f4REodZRcahMEQ/MLbs5GmIawzjyHSbMCpB7dxkpVIycqXu9HGtftqaSNsFEOkwpncro9Cb7+wneD6hHsIPCJSXsZSHdoRnrNeW7GHoKJEINLpDeuJzoBuCsbtuF5bMjvDSP9OQz764n5aoZ7G3XoqHG/c1Qi/15YmNsGhnfC9cK7te3mRv4CgzZ3NB9SYA2mJacStz+mJ1I8jSUnaWrdr0d4L24jpQSNv19REwnNj7Kc3Pfk7I3C/wbVlEZGwU09ONjuHVILbI9HZ8jgix8PUTS4sP+iJjA75lqSa9ISilOCig7um5wsrlrI1GmizYTyTgv1PGCokeG9JOgLNJjCmMYBE1rkjVTB+meRMS8dN/OFmP0k7L62B6o5b/tWlnlztpF1qOuwLPLH4F6tWffhKhSqBYfpubKvAeXmRcRpHc1CiATuID4kMv3FSEpKvklLXTj8Tpsyr3fk03miWdFS73had1Urw4wx9jKyS6uxgrAKoot2crQZkoBa4dwV5Sj7AtF+nxbbakMjWINZjzIKLnrQFuJqFflGS/07TSfBGs6TV0jTVb8Gc2Y2qin33cqtdkHO24CpDeSIUzJL3shJLVHMsS1qNLIe5A59FVyXMqwaRw7AR542m8diVXOZ5d2c3SXUNwwuMkqcznBSdV3gf2hhwZXeDzzEyHdIGnbtICIlkS2rKWhXYnoq0UMR/qYHVk20Pi42g99hN5UILq98KtoXDEpOB4mhDuTnmDXK4lzwAZpmOyoWCnUFk12S7nTD/QKNyEACancqXKj5Fo3zJY1ccBgltB13j7AkMTikX2ncCUfj4sUUAdj2YwvmwPAwGI1I0gjCUdriRAkc3bIhMhWXfhgZR1kpJZI3vi0NtSEZiWEg41SAF30mXwjlsMDJUnWwoDweiB0NIHPyhq7SoYHCMkiKxYzBSZ18OokgrIlERhYV0W9y+adXrdWmoEsXqQZyzUVgjGGRMNuxeRgq3sPqE+Sh5JloKOhDuF0urMmNIpLT25p+zkSbpKCK7CiKJ1Ee4Z9V1RKbe5AIpaJ6gxGPF8XT61YC2CnKFVa+765sZiHSXL3BEluQ1r5tWbdR2aIs7DachfWLx52ziiSxJ32kPjkJjiJTsmBtOhWt0oEO2IOcSaUGS6w1IJPT8dnejFERyTl5pbKTQa/tJ2ntxa6chUpoxpUxhVAY/7o9iXdyu025ObLuASLg+4e/PaYikRgt+bHU/ec/cbXOZyH48kfLsadILQoGwwgBDwp3ARBApLdrRCSkgUrYibq8NF9zsIQsoEwmbcFdr7BMpTWwmIVVBweCyrbtnTIX70ly7jyByyE9zfSnZl6jc0BOJX2bx39s1OSKdvmIZsjUicfEj4cZr2VtbjR1H2sPeaDQCtwD3RnzqseGZNLFlrk8xRMrhOzri/gQYWdhRkEIEkRA3Nv8AREqHMLxVfWAiy7WB23bhuxsiPa6rgUsk9DWivSkgMub8iiXNiW7skbJWLpHSeESIR+sJkbF00LIla5An0sLeIRAqKAgS60atUXhDllt9S2q7gEjYUZU9X6JYIsvubFF7L4FbK9lRoBVrI6VzbiOuRzTkcGVcZJT0RJrSxKbWAERKdy+5W/wFA3yTNw0iEGnC0RaLh+ASKW1Zt6GNtKQBdM/D2ZGIjC7Ek9QvoVPngmL6KpHvWPA613giJaOSNoWH3FmMEMVZIbvZVrRdQKQ0lR4BIkG5vP0pfcw8JmxIqg6aQyKSwGBGNf4XzNFaHGvZN+24nHVEws0HOrERZzbyNhPbn5Y67XLgPx28Gxpfd/meESktt9SjawMDx255jdQ//AKJ5PzLJCJlX9wu9xNPSA6o5C1txRIp+emmT6FPjdFQLR95zmcxRJpguBtccRUVrCT5ypI0ccglwxF61clEAlbK/EJ+QWEiuUAe6Ym0pNFMjwhEKnZlbHeVCSzE+Cs4IZHSdd3N4Iwf7CciP61Qg2PZQconUl4O86OuKTQojcNtfqnVbU+4fc4GtYaWSPncZuD6YodOMDG7NkEUASLFCGGpNlC2nU8kNPh2vQ2INGFc1Z6Rhkjp8gf3IycqfYLO0r4RlgkNadfIHkadenoiHWne2+aJNNo1ae3N9jq/jpZIU+oN3VNpJUs2nuWu5CImx+kf+ERKk22GpEGURMqLZ9AvQ3Hyu+wF9o4jUjqsQPMfTkBY3KF3YFWamPoxw+XPwB0oq9sulkhoI6HSXCOpJpLwtVKcnG+5SMpEwlMTApHy6qrNxUhPT6QUg4ptoQUlaI+Gim1r30cWfpJDiydS7uo7QcA9OI8u96KS+ThLIaa7gfBAsW3Z6jXEb9pqe9NlGd+64E2pCFEVzH7iiJReaU/GLFa4kPxQ4lI0pY77GtU5zHonQivat9MQeeMfJOSIbEhLCw68ysUlkpTGPSeqlalo4nq3QUScBwNTJpIflhdkr2ObO02bnkipTequ70qn2x02W4ogBSx56MO1FQpWcHrelL0bfQ1SqKRrk23uqkn/yCrsm72rLt1BqOIkr11nEQEcxyywvVin3Wm6cwjLkGOK2TdhjEhDFT8g9CWKIVLeFKj3iWSKPE8hOBFgR/YLqiBLN+xcteL4dtedzsUQ6Z+p5GehkhfPBC7kmez6gt6w3iVcrVRjWrvZGTcsf3ebhdam/aJEJB8a3JTWLGiluKWN9ETGBhSK8yEPfWSlBZp6r1FinvNk0FM0tXfFKfPvlQ4VRycN/KaV4iV6q47e0pFq+9ZmwT5GPRZ/gcVDL7sboVZJ8rRiqdlnJo02jCrIqT+KjCNSMa1xF0qVRBpSgBdXc+oYTspadSIipfB17CnxL6L2hyKSY5QtblmYBrtFoFWnIxOeSLhh7onetIadnqvRWrNed71kpEADtH/w3m6MFdFoheXf1EQS/FJGYEXkTe26W4dRt6nY9vWmfgwqaWLDhYAzlId+OWHVHpP3E++vtvsv3ga2VaJWSlGSeouO+yYtJQPh9FFNJNxbDlYQ1ERKcWLdTZKBKk6AMtlsaB4QKW8U1bvjErHIeFQLwoko3HLqk26n56+Od122bBYVnSdScWLTy97/P1ejdDBjGpLqKfLs5Z2ayhNO2LRNHa1PdmpNSmHMfDgfduvA9q2UtpWtj3s5w47P7vIuIW6SdmwmnkOmF1oq+Rvyon5TG9lQR+uItf9R+HWl74+8MEEnJCovGc95R/JZcyfbqcKTuu+mtEe+PyqxetMdWg2D36gG2ayq3s5hVOu/fP9WvyVTrLCyVlde/ug3ubL8/EVnku8PSMFVs4pz00lFq1l+YzkomIO2tqQlaVtYtnbfLJ077XCYyOdjpWT3S/7tu/IFpFq5buCKrLzNWB7DBvMg9dW9ch/fcfTXHosv90jzW0oZBcRlrNwN72hK15xhCGofE+naJjmVu8weKEIB6lKfSCqJTYGTeExAKE2qhee1pYVubQq4sxw4JRMdplmSRlp1YbqRHIb/JgxvZkoBB3SpFkWLUpyzUXlp+9tk6iPsklsVOwcVE2pQkfzDR/5LFeGO/FQeRScbUoWSjq4iCt6dGPiJjjzZjple87Zoo1r83S1piYzp1WKzvOmUokUt6RCb+Nuh0H4Bd6YUJrnJL8irx19BnH6PyOSLK1rB0ieLHZvaqdiOgFQSKTd3uFEeQ6TkxE6HzKrFyJjyjIRoRqoxsfc7bvVskMbDOzy3EBBJpM1tmAWdWroxQvRNLnxs/MZHaiKJsiuIzbDsreYF6tf6t5eb4hG7ejCHhYf4ykNxc9SQY86FDR8MjxVuM8IrJ9xdI1bKgxf2TZcLbKciUjpv5IX+jidSchBj4SXTq9zf4gnfGqfuOndamTgJF9K4xR5ztUoFgu0fz9SOOMtd4Zw1nWqfQWR6T3ibhWh0RPVrQmnTaaUwafIcaliSYiDyN+e46pdGQ/YQLMmQtvbCFs8tJoDKVHjZyOWtT/oGlxREykPScnglSAyR0gnrVpukHkYEjhlJ1Nj8zWZ0Dht/K1AgEN4/z52wHMh7c7wIm1q6a2+xv7LtjiWc6vQdHXBEltLdseDfdBe4ZobqL8W1tX0zGYt+DtGRSziMgtv1qhFTsPcXLSGMdTcmlaPVS7e87WHSxUH0axskBLmRo7VxET5jiJS8t+q9dAG/3R/7U+jovequoTzhj8/Ttu3H3yPnvTgM3syf+WX3W8UbmJqvEksV39j9BRvQCRta0VEVBJEp5n3u/a31SafdiPboQvUzJFUzwHp3TMQD75H/tLT5KSwEsLdKHrFhrCluUWugu79vLEJlNtiViLE1LN80OwNLf7m8SeRz/tG1Z3FEysOzTin1zRE2DDxjOH1Vl8xo4YmkQ/VOUwNXudwNL+3hJZ2+ass4KHegEqujuinQtltsG1QwJZyPYXoi6ThYn1iojmF31Hb4mKWc+kvt2g0M7lO2h/2GGyqDS+G9no0WyKIlrOWxl45vwE/Cmzf4ZdYSu6VT1UD0lYBI1kgUYNUAi8V2H/YaVmIgMDoHhIlbJIghkkj67TaSVB4l30+Bf/F4qKhFl2t5b3hjjTvNGN2UW7XROHRhFb/CQU/1espWOTyQ4l3+B3frymxvqMDOT/FNPjiHyC673Lnb7Xr7qD0/9cN/6bfHA0cdgdNPjXZnUg+C+rPF2GbHv067L1waHQxdGjWQhGGkRyT8SUftFuPetFPnrmhw14LZDdIqqAxa0NaNcM6ffm6TTt93mU8IBCYVqlbrRd9SDJFWD16dPRp3pfu04xIMhWS4FzxyVfbr0JOIZJrydSPUttnttRv8hyoQaZAC8VuTez8V825I1z4x0QAAAsxJREFUD1VC2t1WnXsvVeLYcfetOkJdlSpJILLkRlR3HMO0aIpOd/tL4G4pE90+KUL9jq/nTm8c3grux3PnQ+Ew4YaQHAK4CUvlBXsXhaWtKHbpeKfrq6DL9svGg0bcbdzOgIUT7PquYuwagvbAscLzuHob6Yjldg/Fx6okVL9/fJ6rr+OEtQoSeHWgsaDWYpUplO1RWOPOiNoMIQoTVyaHVder7ZDVluoGNKUUzciTCjRKpbo0A1+jnEqsRrvXqQ3dFwcXwTMiLaFW5xBpGJ7Pk3STulhQPZHsaIhLtEt1dPbTfzl4tSU0hwELGsoRlbBEJPubFSbHYcFI4qBi7y65RHhsWOI1P8nhO3kvMVirpLDDnH/ZWSoRGoOrsqlSSVRqsxR+CaWS3JIxN1AEL2faijQqqsQ0vS+J/sJ/DCkR3oy9zwZumaGITBNDPq1w4s30GvXz34KswQL8ziRqkoi8mEq0oyC5VldUSVKt9MLg3UCY6Bsapt9IpKETzqZ+IIyz/K+USPExrlbnRMaPhMWnz5jIK9pIIJwTmbFWT0ukwtcqykv0xJLVrxMGMfOk4QVGWBULiU/6nKWZjVgrvUq00fqyqQSGVQLCsGCgztLhlyy10ueMUglsKz1i/NkNbxqni0UnPQZPU16rqgn5Fvv0CXNOEMapBCecqWCZNPaEOSeoBGX6Fd+K8DSDsGp3TniMEoYRcpADBEytEuZBssduBpWoIwikrBVojAwqSaoVUjj1ORv1z4EGxacJbXfJ8Rlq9qwnMsWqiq5WUCUJbYfQZyYipSmAvlYJ411UrTJOAZA/12kwJ1KuVU5kTqSbciJzIhW1zInMiWRJfJoTqahVTmROpJETqawVFNbWKidS9XOdBnMi5VrlROZEuiknMidSUcucyJxIlsSnOZGKWuVE5kQaOZHKWkFhba1yIlU/12kwJ1KuVU4klsj/A5cLU4bNPww0AAAAAElFTkSuQmCC',itk:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAMAAAD6TlWYAAAC/VBMVEVHcEwAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFsAIFvQoop9AAAA/3RSTlMACB49Yoeowtfn8vj6+/Pp2sasjGdCIgoFIU6Ds+7/8Nu5ilYnBy1srt/55LZ1NBxf/vz29PXrt2ojAQIvhdXsuJp/aFdKPkFIVGR6lbLP6P3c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'};
+
+const FMT={
+  'EKT':          {color:'#E8251A',light:'#FDECEA',label:'Elektra Guatemala',logo:'elektra',m2range:'500–1,800 m²'},
+  'EKT 250 a 400':{color:'#E8251A',light:'#FDECEA',label:'Elektra Guatemala',logo:'elektra',m2range:'250–400 m²'},
+  'GT01':         {color:'#E8251A',light:'#FDECEA',label:'GT01 / DAZ',logo:'elektra',m2range:'35–214 m²'},
+  'BAZ':          {color:'#1E8B45',light:'#E8F5EC',label:'Banco Azteca',logo:'baz'},
+  'VIP':          {color:'#BE185D',light:'#FDE8F3',label:'BAZ VIP',logo:'baz'},
+  'ITK Propio':   {color:'#1A3A8F',light:'#E8EDF8',label:'Italika',logo:'itk'},
+  'CDT':          {color:'#7C3AED',light:'#F0EBFF',label:'Dist. Italika CDT',logo:'itk'},
+  'BDR':          {color:'#C2410C',light:'#FEF0EB',label:'Bodega de Remates',logo:null},
+};
+
+const BRANDS=[
+  {key:'EKT', color:'#E8251A',light:'#FDECEA',label:'Elektra + GT01',logo:'elektra'},
+  {key:'BAZ', color:'#1E8B45',light:'#E8F5EC',label:'Banco Azteca',logo:'baz'},
+  {key:'ITK', color:'#1A3A8F',light:'#E8EDF8',label:'Italika',logo:'itk'},
+  {key:'CDT', color:'#7C3AED',light:'#F0EBFF',label:'Dist. Italika CDT',logo:null},
+  {key:'BDR', color:'#C2410C',light:'#FEF0EB',label:'Bodega de Remates',logo:null},
+];
+
+const locs=[{"no": 1, "formato": "EKT", "brand": "EKT", "ceco": "750314", "nombre": "EKT CHIMALTENANGO", "m2": "855.67", "apertura": "15/10/2002"}, {"no": 2, "formato": "EKT", "brand": "EKT", "ceco": "754160", "nombre": "EKT ANTIGUA GUATEMALA", "m2": "1,097.23", "apertura": "27/11/2009"}, {"no": 3, "formato": "EKT", "brand": "EKT", "ceco": "759739", "nombre": "EKT SAN PEDRO", "m2": "929.72", "apertura": "15/10/2002"}, {"no": 4, "formato": "EKT", "brand": "EKT", "ceco": "750359", "nombre": "EKT COATEPEQUE", "m2": "1,847.84", "apertura": "15/10/2004"}, {"no": 5, "formato": "EKT", "brand": "EKT", "ceco": "750291", "nombre": "EKT HUEHUETENANGO", "m2": "1,528.24", "apertura": "15/10/2002"}, {"no": 6, "formato": "EKT", "brand": "EKT", "ceco": "754069", "nombre": "EKT CHICHICASTENANGO", "m2": "927.73", "apertura": "13/02/2008"}, {"no": 7, "formato": "EKT", "brand": "EKT", "ceco": "750335", "nombre": "EKT PETEN", "m2": "916.03", "apertura": "15/03/2004"}, {"no": 8, "formato": "EKT", "brand": "EKT", "ceco": "750771", "nombre": "EKT QUICHE", "m2": "1,297.26", "apertura": "15/12/2003"}, {"no": 9, "formato": "EKT", "brand": "EKT", "ceco": "758060", "nombre": "EKT XELA 11 DELCO", "m2": "961.73", "apertura": "15/10/2002"}, {"no": 10, "formato": "EKT", "brand": "EKT", "ceco": "750275", "nombre": "EKT RETALHULEU", "m2": "1,341.85", "apertura": "15/12/2002"}, {"no": 11, "formato": "EKT", "brand": "EKT", "ceco": "757647", "nombre": "EKT SANTA LUCIA", "m2": "830.96", "apertura": "15/12/2002"}, {"no": 12, "formato": "EKT", "brand": "EKT", "ceco": "750360", "nombre": "EKT AMATITLAN", "m2": "1,245.36", "apertura": "15/07/2004"}, {"no": 13, "formato": "EKT", "brand": "EKT", "ceco": "750357", "nombre": "EKT TOTONICAPAN", "m2": "937.28", "apertura": "15/07/2004"}, {"no": 14, "formato": "EKT", "brand": "EKT", "ceco": "752236", "nombre": "EKT CHIQUIMULILLA", "m2": "1,281.09", "apertura": "15/07/2004"}, {"no": 15, "formato": "EKT", "brand": "EKT", "ceco": "750288", "nombre": "EKT FLORIDA", "m2": "853.21", "apertura": "15/12/2002"}, {"no": 16, "formato": "EKT", "brand": "EKT", "ceco": "754074", "nombre": "EKT SAN JUAN SACATEPEQUEZ", "m2": "895.75", "apertura": "08/02/2008"}, {"no": 17, "formato": "EKT", "brand": "EKT", "ceco": "757964", "nombre": "EKT ZACAPA", "m2": "737.02", "apertura": "15/12/2002"}, {"no": 18, "formato": "EKT", "brand": "EKT", "ceco": "758219", "nombre": "EKT PUERTO BARRIOS", "m2": "797.76", "apertura": "15/12/2002"}, {"no": 19, "formato": "EKT", "brand": "EKT", "ceco": "754169", "nombre": "EKT MALACATAN", "m2": "670.89", "apertura": "24/03/2011"}, {"no": 20, "formato": "EKT", "brand": "EKT", "ceco": "757621", "nombre": "EKT JALAPA", "m2": "738.45", "apertura": "15/12/2002"}, {"no": 21, "formato": "EKT", "brand": "EKT", "ceco": "750754", "nombre": "EKT JUTIAPA", "m2": "875.80", "apertura": "15/12/2002"}, {"no": 22, "formato": "EKT", "brand": "EKT", "ceco": "755995", "nombre": "EKT COBAN", "m2": "1,090.32", "apertura": "15/12/2002"}, {"no": 23, "formato": "EKT", "brand": "EKT", "ceco": "754071", "nombre": "EKT LA GOMERA", "m2": "785.33", "apertura": "05/12/2007"}, {"no": 24, "formato": "EKT", "brand": "EKT", "ceco": "750262", "nombre": "EKT ESCUINTLA", "m2": "950.05", "apertura": "15/12/2002"}, {"no": 25, "formato": "EKT", "brand": "EKT", "ceco": "750343", "nombre": "EKT MAZATENANGO", "m2": "863.58", "apertura": "15/12/2002"}, {"no": 26, "formato": "EKT", "brand": "EKT", "ceco": "750725", "nombre": "EKT XELA", "m2": "1,209.33", "apertura": "15/10/2002"}, {"no": 27, "formato": "EKT", "brand": "EKT", "ceco": "752237", "nombre": "EKT SOLOLA", "m2": "999.03", "apertura": "15/12/2005"}, {"no": 28, "formato": "EKT", "brand": "EKT", "ceco": "757174", "nombre": "EKT VILLANUEVA 2 GUATEMALA", "m2": "1,128.49", "apertura": "12/02/2012"}, {"no": 29, "formato": "EKT", "brand": "EKT", "ceco": "753182", "nombre": "EKT HUEHUETENANGO TERMINAL", "m2": "861.43", "apertura": "15/12/2018"}, {"no": 30, "formato": "EKT", "brand": "EKT", "ceco": "754073", "nombre": "EKT PUERTO SAN JOSE", "m2": "664.24", "apertura": "08/11/2007"}, {"no": 31, "formato": "EKT", "brand": "EKT", "ceco": "754067", "nombre": "EKT SAN JOSE PINULA", "m2": "1,271.97", "apertura": "15/10/2007"}, {"no": 32, "formato": "EKT", "brand": "EKT", "ceco": "750741", "nombre": "EKT BARBERENA", "m2": "863.11", "apertura": "15/12/2002"}, {"no": 33, "formato": "EKT", "brand": "EKT", "ceco": "750327", "nombre": "EKT META", "m2": "1,163.38", "apertura": "15/12/2002"}, {"no": 34, "formato": "EKT", "brand": "EKT", "ceco": "754070", "nombre": "EKT TIQUISATE", "m2": "1,016.62", "apertura": "08/02/2008"}, {"no": 35, "formato": "EKT", "brand": "EKT", "ceco": "754170", "nombre": "EKT EL PROGRESO GUASTATOYA", "m2": "439.12", "apertura": "04/02/2010"}, {"no": 36, "formato": "EKT", "brand": "EKT", "ceco": "756567", "nombre": "EKT CHIQUIMULA", "m2": "991.90", "apertura": "15/12/2002"}, {"no": 37, "formato": "EKT", "brand": "EKT", "ceco": "754184", "nombre": "EKT BOCA DEL MONTE", "m2": "1,035.36", "apertura": "09/04/2010"}, {"no": 38, "formato": "EKT", "brand": "EKT", "ceco": "750358", "nombre": "EKT SALAMA", "m2": "1,046.50", "apertura": "15/06/2004"}, {"no": 39, "formato": "EKT", "brand": "EKT", "ceco": "754072", "nombre": "EKT ASUNCION MITA GUATEMALA", "m2": "810.05", "apertura": "14/12/2007"}, {"no": 40, "formato": "EKT", "brand": "EKT", "ceco": "757595", "nombre": "EKT PARROQUIA", "m2": "647.11", "apertura": "15/01/2003"}, {"no": 41, "formato": "EKT", "brand": "EKT", "ceco": "754172", "nombre": "EKT POPTUN GUATEMALA", "m2": "474.00", "apertura": "04/12/2009"}, {"no": 42, "formato": "EKT", "brand": "EKT", "ceco": "752916", "nombre": "EKT BAZ MAZATENANGO CENTENARIO", "m2": "687.43", "apertura": "22/09/2022"}, {"no": 43, "formato": "EKT", "brand": "EKT", "ceco": "754822", "nombre": "EKT SAN LUCAS GUATEMALA", "m2": "792.41", "apertura": "18/09/2018"}, {"no": 44, "formato": "EKT", "brand": "EKT", "ceco": "753006", "nombre": "EKT BAZ SANARATE", "m2": "544.38", "apertura": "15/12/2022"}, {"no": 45, "formato": "EKT", "brand": "EKT", "ceco": "750355", "nombre": "EKT MG VILLAHERMOSA", "m2": "1,103.45", "apertura": "15/05/2004"}, {"no": 46, "formato": "EKT", "brand": "EKT", "ceco": "750336", "nombre": "EKT SAN MIGUEL PETAPA", "m2": "1,115.18", "apertura": "15/03/2004"}, {"no": 47, "formato": "EKT", "brand": "EKT", "ceco": "753200", "nombre": "EKT SAN PEDRO CARCHA", "m2": "433.01", "apertura": "01/12/2018"}, {"no": 48, "formato": "EKT", "brand": "EKT", "ceco": "750788", "nombre": "EKT MIXCO", "m2": "737.57", "apertura": "15/12/2003"}, {"no": 49, "formato": "EKT", "brand": "EKT", "ceco": "753008", "nombre": "EKT BAZ PALIN", "m2": "454.71", "apertura": "08/12/2022"}, {"no": 50, "formato": "EKT", "brand": "EKT", "ceco": "757288", "nombre": "EKT MELCHOR DE MENCOS", "m2": "497.86", "apertura": "09/12/2011"}, {"no": 51, "formato": "EKT", "brand": "EKT", "ceco": "753180", "nombre": "EKT MAZATENANGO PLAZA LAS AMERICAS", "m2": "476.21", "apertura": "12/12/2018"}, {"no": 52, "formato": "EKT", "brand": "EKT", "ceco": "754068", "nombre": "EKT XELA AMERICAS", "m2": "724.59", "apertura": "21/12/2007"}, {"no": 53, "formato": "EKT", "brand": "EKT", "ceco": "754214", "nombre": "EKT CAMOJA GUATEMALA", "m2": "360.71", "apertura": "22/02/2010"}, {"no": 54, "formato": "EKT", "brand": "EKT", "ceco": "754173", "nombre": "EKT ESQUIPULAS GUATEMALA", "m2": "390.61", "apertura": "18/02/2010"}, {"no": 55, "formato": "EKT", "brand": "EKT", "ceco": "753717", "nombre": "EKT PRADERA XELA", "m2": "751.87", "apertura": "26/11/2019"}, {"no": 56, "formato": "EKT", "brand": "EKT", "ceco": "754410", "nombre": "EKT ROOSEVELT", "m2": "1,020.51", "apertura": "12/12/2013"}, {"no": 57, "formato": "EKT", "brand": "EKT", "ceco": "756842", "nombre": "EKT FOX", "m2": "818.56", "apertura": "15/12/2002"}, {"no": 58, "formato": "EKT", "brand": "EKT", "ceco": "757289", "nombre": "EKT CENTRA SUR", "m2": "571.91", "apertura": "14/12/2011"}, {"no": 59, "formato": "EKT", "brand": "EKT", "ceco": "754401", "nombre": "EKT OBELISCO", "m2": "1,084.40", "apertura": "16/01/2014"}, {"no": 60, "formato": "EKT", "brand": "EKT", "ceco": "756855", "nombre": "EKT TREBOL", "m2": "1,854.89", "apertura": "15/12/2002"}, {"no": 61, "formato": "EKT", "brand": "EKT", "ceco": "754163", "nombre": "EKT TERMINAL", "m2": "522.79", "apertura": "18/12/2009"}, {"no": 62, "formato": "EKT", "brand": "EKT", "ceco": "753005", "nombre": "EKT BAZ MORALES", "m2": "680.30", "apertura": "18/11/2022"}, {"no": 63, "formato": "EKT", "brand": "EKT", "ceco": "750194", "nombre": "EKT PALACE", "m2": "558.92", "apertura": "15/12/2002"}, {"no": 64, "formato": "EKT", "brand": "EKT", "ceco": "756566", "nombre": "EKT SAN BENITO", "m2": "599.06", "apertura": "05/12/2023"}, {"no": 65, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "756629", "nombre": "EKT SAN MARTIN JILOTEPEQUE", "m2": "296.96", "apertura": "25/05/2011"}, {"no": 66, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "756852", "nombre": "EKT  NUEVA CONCEPCION", "m2": "336.04", "apertura": "02/02/2012"}, {"no": 67, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "757820", "nombre": "EKT TECUN UMAN", "m2": "314.73", "apertura": "01/12/2011"}, {"no": 68, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "757895", "nombre": "EKT SAN ANTONIO SUCHITEPEQUEZ", "m2": "433.13", "apertura": "08/03/2012"}, {"no": 69, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "750392", "nombre": "EKT SANTA LUCIA", "m2": "85.19", "apertura": "21/10/2015"}, {"no": 70, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "753173", "nombre": "EKT JOCOTENANGO", "m2": "206.05", "apertura": "12/11/2018"}, {"no": 71, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "756293", "nombre": "EKT SANTO TOMAS DE CASTILLA", "m2": "275.10", "apertura": "11/11/2024"}, {"no": 72, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "757830", "nombre": "Conversión EKT Zona 17 / DAZ ZONA 5", "m2": "394.50", "apertura": "29/11/2011"}, {"no": 73, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "758134", "nombre": "EKT SANTA CLARA", "m2": "525.60", "apertura": "28/12/2011"}, {"no": 74, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "757930", "nombre": "EKT LINDA VISTA GUATEMALA", "m2": "295.26", "apertura": "24/08/2023"}, {"no": 75, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "757384", "nombre": "EKT SAN RAFAEL", "m2": "364.38", "apertura": "12/06/2023"}, {"no": 76, "formato": "EKT 250 a 400", "brand": "EKT", "ceco": "757500", "nombre": "EKT PATZUN", "m2": "287.30", "apertura": "28/03/2012"}, {"no": 77, "formato": "GT01", "brand": "EKT", "ceco": "757806", "nombre": "DAZ GUATEMALA TECPAN", "m2": "146.11", "apertura": "21/12/2011"}, {"no": 78, "formato": "GT01", "brand": "EKT", "ceco": "757819", "nombre": "DAZ CHIMALTENANGO", "m2": "169.31", "apertura": "22/12/2011"}, {"no": 79, "formato": "GT01", "brand": "EKT", "ceco": "757496", "nombre": "DAZ TEJUTLA", "m2": "54.00", "apertura": "24/03/2012"}, {"no": 80, "formato": "GT01", "brand": "EKT", "ceco": "757495", "nombre": "DAZ SAN JUAN OSTUNCALCO", "m2": "192.00", "apertura": "11/02/2012"}, {"no": 81, "formato": "GT01", "brand": "EKT", "ceco": "759602", "nombre": "DAZ SAN LUCAS TOLIMAN", "m2": "213.65", "apertura": "10/10/2016"}, {"no": 82, "formato": "GT01", "brand": "EKT", "ceco": "757827", "nombre": "DAZ SAN LUCAS", "m2": "98.45", "apertura": "23/12/2011"}, {"no": 83, "formato": "GT01", "brand": "EKT", "ceco": "755408", "nombre": "DAZ PETEN LA LIBERTAD", "m2": "115.00", "apertura": "29/05/2014"}, {"no": 84, "formato": "GT01", "brand": "EKT", "ceco": "757499", "nombre": "DAZ GUALAN", "m2": "119.43", "apertura": "02/03/2012"}, {"no": 85, "formato": "GT01", "brand": "EKT", "ceco": "757498", "nombre": "DAZ EL RANCHO", "m2": "120.43", "apertura": "24/11/2011"}, {"no": 86, "formato": "GT01", "brand": "EKT", "ceco": "757811", "nombre": "DAZ SACATEPEQUEZ", "m2": "35.41", "apertura": "25/11/2011"}, {"no": 87, "formato": "GT01", "brand": "EKT", "ceco": "756848", "nombre": "DAZ BARTOLOME DE LAS CASAS", "m2": "102.00", "apertura": "02/11/2011"}, {"no": 88, "formato": "GT01", "brand": "EKT", "ceco": "755519", "nombre": "DAZ NAHUALA SOLOLA", "m2": "63.56", "apertura": "14/09/2012"}, {"no": 89, "formato": "GT01", "brand": "EKT", "ceco": "756847", "nombre": "DAZ SAN CRISTOBAL VERAPAZ", "m2": "90.83", "apertura": "01/11/2011"}, {"no": 90, "formato": "GT01", "brand": "EKT", "ceco": "757817", "nombre": "DAZ ESCUINTLA", "m2": "139.10", "apertura": "25/11/2011"}, {"no": 91, "formato": "GT01", "brand": "EKT", "ceco": "756914", "nombre": "DAZ PATULUL SUCHIPEQUEZ", "m2": "40.94", "apertura": "08/08/2011"}, {"no": 92, "formato": "GT01", "brand": "EKT", "ceco": "757894", "nombre": "DAZ USPANTAN QUICHE", "m2": "150.02", "apertura": "29/03/2012"}, {"no": 93, "formato": "GT01", "brand": "EKT", "ceco": "757814", "nombre": "DAZ SAN JOSE PINULA", "m2": "125.00", "apertura": "21/12/2011"}, {"no": 94, "formato": "GT01", "brand": "EKT", "ceco": "750471", "nombre": "DAZ MOMOSTENANGO", "m2": "118.98", "apertura": "15/01/2008"}, {"no": 95, "formato": "GT01", "brand": "EKT", "ceco": "756846", "nombre": "DAZ CHICACAO", "m2": "47.35", "apertura": "26/10/2011"}, {"no": 96, "formato": "GT01", "brand": "EKT", "ceco": "756851", "nombre": "DAZ JACALTENANGO", "m2": "91.47", "apertura": "25/11/2011"}, {"no": 97, "formato": "GT01", "brand": "EKT", "ceco": "750389", "nombre": "DAZ SAN MARCOS", "m2": "125.39", "apertura": "20/05/2015"}, {"no": 98, "formato": "GT01", "brand": "EKT", "ceco": "757810", "nombre": "DAZ MORALES IZABAL", "m2": "105.00", "apertura": "01/12/2011"}, {"no": 99, "formato": "GT01", "brand": "EKT", "ceco": "757823", "nombre": "DAZ PUERTO BARRIOS", "m2": "120.00", "apertura": "02/12/2011"}, {"no": 100, "formato": "GT01", "brand": "EKT", "ceco": "756853", "nombre": "DAZ LA DEMOCRACIA", "m2": "59.49", "apertura": "15/02/2012"}, {"no": 101, "formato": "GT01", "brand": "EKT", "ceco": "756632", "nombre": "DAZ LA BLANCA", "m2": "54.60", "apertura": "07/07/2011"}, {"no": 102, "formato": "GT01", "brand": "EKT", "ceco": "750461", "nombre": "DAZ PEDRO DE ALVARADO", "m2": "112.16", "apertura": "15/09/2007"}, {"no": 103, "formato": "GT01", "brand": "EKT", "ceco": "750413", "nombre": "DAZ LA MAQUINA", "m2": "131.40", "apertura": "20/07/2007"}, {"no": 104, "formato": "GT01", "brand": "EKT", "ceco": "755522", "nombre": "DAZ PALENCIA GUATEMALA", "m2": "61.69", "apertura": "31/05/2013"}, {"no": 105, "formato": "GT01", "brand": "EKT", "ceco": "757813", "nombre": "DAZ NUEVA SANTA ROSA", "m2": "94.10", "apertura": "02/12/2011"}, {"no": 106, "formato": "GT01", "brand": "EKT", "ceco": "750894", "nombre": "DAZ JOYABAJ", "m2": "75.54", "apertura": "15/07/2007"}, {"no": 107, "formato": "GT01", "brand": "EKT", "ceco": "757497", "nombre": "DAZ SAN PEDRO PINULA", "m2": "90.00", "apertura": "09/03/2012"}, {"no": 108, "formato": "GT01", "brand": "EKT", "ceco": "756807", "nombre": "DAZ TACANA", "m2": "52.00", "apertura": "23/06/2011"}, {"no": 109, "formato": "GT01", "brand": "EKT", "ceco": "750474", "nombre": "DAZ MONJAS", "m2": "70.14", "apertura": "01/10/2008"}, {"no": 110, "formato": "GT01", "brand": "EKT", "ceco": "750465", "nombre": "DAZ QUETZALTEPEQUE", "m2": "180.00", "apertura": "15/10/2007"}, {"no": 111, "formato": "GT01", "brand": "EKT", "ceco": "756844", "nombre": "DAZ ATESCATEMPA", "m2": "64.95", "apertura": "05/08/2011"}, {"no": 112, "formato": "GT01", "brand": "EKT", "ceco": "755521", "nombre": "DAZ LOS AMATES IZABAL", "m2": "120.00", "apertura": "08/01/2013"}, {"no": 113, "formato": "GT01", "brand": "EKT", "ceco": "750422", "nombre": "DAZ CHISEC", "m2": "78.43", "apertura": "23/07/2007"}, {"no": 114, "formato": "GT01", "brand": "EKT", "ceco": "750460", "nombre": "DAZ JALPATAGUA", "m2": "152.52", "apertura": "15/08/2007"}, {"no": 115, "formato": "GT01", "brand": "EKT", "ceco": "750464", "nombre": "DAZ TACTIC", "m2": "90.00", "apertura": "29/09/2007"}, {"no": 116, "formato": "GT01", "brand": "EKT", "ceco": "756849", "nombre": "DAZ TAXISCO", "m2": "82.13", "apertura": "28/10/2011"}, {"no": 117, "formato": "GT01", "brand": "EKT", "ceco": "757897", "nombre": "DAZ PACHALUM QUICHE", "m2": "72.00", "apertura": "13/06/2012"}, {"no": 118, "formato": "GT01", "brand": "EKT", "ceco": "756850", "nombre": "DAZ EL ESTOR IZABAL", "m2": "86.02", "apertura": "24/11/2011"}, {"no": 119, "formato": "GT01", "brand": "EKT", "ceco": "754075", "nombre": "EKT/BAZ SAN CRISTOBAL", "m2": "91.24", "apertura": "24/12/2007"}, {"no": 120, "formato": "GT01", "brand": "EKT", "ceco": "750421", "nombre": "DAZ RIO DULCE", "m2": "118.00", "apertura": "25/07/2007"}, {"no": 121, "formato": "GT01", "brand": "EKT", "ceco": "757807", "nombre": "DAZ GUATEMALA LA MAYA", "m2": "193.89", "apertura": "22/12/2011"}, {"no": 122, "formato": "GT01", "brand": "EKT", "ceco": "750423", "nombre": "DAZ CHAMPERICO", "m2": "82.85", "apertura": "15/08/2007"}, {"no": 123, "formato": "GT01", "brand": "EKT", "ceco": "750420", "nombre": "DAZ SAYAXCHE", "m2": "110.00", "apertura": "25/07/2007"}, {"no": 124, "formato": "GT01", "brand": "EKT", "ceco": "757816", "nombre": "DAZ EL NARANJO", "m2": "", "apertura": "09/12/2011"}, {"no": 125, "formato": "GT01", "brand": "EKT", "ceco": "758132", "nombre": "DAZ ATANASIO", "m2": "158.27", "apertura": "28/12/2011"}, {"no": 126, "formato": "BAZ", "brand": "BAZ", "ceco": "750892", "nombre": "DAZ NEBAJ", "m2": "", "apertura": "15/08/2007"}, {"no": 127, "formato": "BAZ", "brand": "BAZ", "ceco": "755553", "nombre": "DAZ SAN CARLOS SIJA GUATEMALA", "m2": "", "apertura": "26/12/2012"}, {"no": 128, "formato": "BAZ", "brand": "BAZ", "ceco": "756630", "nombre": "DAZ SIBILIA", "m2": "", "apertura": "26/05/2011"}, {"no": 129, "formato": "BAZ", "brand": "BAZ", "ceco": "750467", "nombre": "DAZ TECULUTAN", "m2": "", "apertura": "01/01/2008"}, {"no": 130, "formato": "BAZ", "brand": "BAZ", "ceco": "750475", "nombre": "DAZ MATAQUESCUINTLA", "m2": "", "apertura": "20/10/2008"}, {"no": 131, "formato": "BAZ", "brand": "BAZ", "ceco": "757898", "nombre": "DAZ GENOVA QUETZALTENANGO", "m2": "", "apertura": "13/06/2012"}, {"no": 132, "formato": "BAZ", "brand": "BAZ", "ceco": "756843", "nombre": "DAZ RABINAL", "m2": "", "apertura": "07/07/2011"}, {"no": 133, "formato": "BAZ", "brand": "BAZ", "ceco": "750463", "nombre": "DAZ TUMBADOR", "m2": "", "apertura": "15/10/2007"}, {"no": 134, "formato": "BAZ", "brand": "BAZ", "ceco": "756845", "nombre": "DAZ CABANAS", "m2": "", "apertura": "04/08/2011"}, {"no": 135, "formato": "BAZ", "brand": "BAZ", "ceco": "755721", "nombre": "DAZ CUILCO HUEHUETENANGO", "m2": "", "apertura": "30/01/2013"}, {"no": 136, "formato": "BAZ", "brand": "BAZ", "ceco": "753579", "nombre": "TSF PANAMERICANA", "m2": "", "apertura": "15/05/2006"}, {"no": 137, "formato": "VIP", "brand": "BAZ", "ceco": "754402", "nombre": "BAZ CAPTA VARIETA", "m2": "", "apertura": "08/11/2013"}, {"no": 138, "formato": "VIP", "brand": "BAZ", "ceco": "755054", "nombre": "BAZ CAPTA SIXTINO", "m2": "", "apertura": "13/05/2013"}, {"no": 139, "formato": "VIP", "brand": "BAZ", "ceco": "755055", "nombre": "BAZ CAPTA OBELISCO", "m2": "", "apertura": "13/05/2013"}, {"no": 140, "formato": "ITK Propio", "brand": "ITK", "ceco": "666561", "nombre": "DIST. ITALIKA PETEN", "m2": "", "apertura": "28/01/2013"}, {"no": 141, "formato": "ITK Propio", "brand": "ITK", "ceco": "663025", "nombre": "DIST. ITALIKA ZACAPA", "m2": "", "apertura": "09/12/2022"}, {"no": 142, "formato": "ITK Propio", "brand": "ITK", "ceco": "666292", "nombre": "DIST. ITALIKA COATEPEQUE", "m2": "", "apertura": "13/11/2024"}, {"no": 143, "formato": "ITK Propio", "brand": "ITK", "ceco": "663009", "nombre": "DIST. ITALIKA SANARATE", "m2": "", "apertura": "15/12/2022"}, {"no": 144, "formato": "ITK Propio", "brand": "ITK", "ceco": "662918", "nombre": "DIST. ITALIKA MAZATE CENTENARIO", "m2": "", "apertura": "22/09/2022"}, {"no": 145, "formato": "ITK Propio", "brand": "ITK", "ceco": "663015", "nombre": "DIST. ITALIKA VILLA NUEVA", "m2": "", "apertura": "09/12/2022"}, {"no": 146, "formato": "ITK Propio", "brand": "ITK", "ceco": "667643", "nombre": "DIST. ITALIKA BOLIVAR", "m2": "", "apertura": "05/11/2019"}, {"no": 147, "formato": "ITK Propio", "brand": "ITK", "ceco": "", "nombre": "ITK Pto San Jose", "m2": "", "apertura": ""}, {"no": 148, "formato": "ITK Propio", "brand": "ITK", "ceco": "", "nombre": "ITK Escuintla", "m2": "", "apertura": ""}, {"no": 149, "formato": "BDR", "brand": "BDR", "ceco": "754188", "nombre": "BDR 2 GUATEMALA", "m2": "", "apertura": "15/10/2006"}, {"no": 150, "formato": "CDT", "brand": "CDT", "ceco": "664471", "nombre": "DIST. ITALIKA CHICHICASTENANGO", "m2": "", "apertura": "01/10/2018"}, {"no": 151, "formato": "CDT", "brand": "CDT", "ceco": "669824", "nombre": "DIST. ITALIKA MORALES", "m2": "", "apertura": "28/07/2017"}, {"no": 152, "formato": "CDT", "brand": "CDT", "ceco": "669617", "nombre": "DIST. ITALIKA QUICHE", "m2": "", "apertura": "23/11/2016"}, {"no": 153, "formato": "CDT", "brand": "CDT", "ceco": "669611", "nombre": "DIST. ITALIKA HUEHUETENANGO", "m2": "", "apertura": "22/11/2016"}, {"no": 154, "formato": "CDT", "brand": "CDT", "ceco": "669369", "nombre": "DIST. ITALIKA JALAPA", "m2": "", "apertura": "28/07/2017"}, {"no": 155, "formato": "CDT", "brand": "CDT", "ceco": "664479", "nombre": "DIST. ITALIKA SAN MARCOS", "m2": "", "apertura": "01/10/2018"}, {"no": 156, "formato": "CDT", "brand": "CDT", "ceco": "664481", "nombre": "DIST. ITALIKA CHIMALTENANGO", "m2": "", "apertura": "30/08/2012"}, {"no": 157, "formato": "CDT", "brand": "CDT", "ceco": "664478", "nombre": "DIST. ITALIKA NEBAJ", "m2": "", "apertura": "01/10/2018"}, {"no": 158, "formato": "CDT", "brand": "CDT", "ceco": "669812", "nombre": "DIST. ITALIKA JUTIAPA GUATEMALA", "m2": "", "apertura": "28/07/2017"}, {"no": 159, "formato": "CDT", "brand": "CDT", "ceco": "664470", "nombre": "DIST. ITALIKA SOLOLA", "m2": "", "apertura": "01/10/2018"}, {"no": 160, "formato": "CDT", "brand": "CDT", "ceco": "664467", "nombre": "DIST. ITALIKA TECULUTAN", "m2": "", "apertura": "01/10/2018"}, {"no": 161, "formato": "CDT", "brand": "CDT", "ceco": "667268", "nombre": "DIST. ITALIKA SAYAXCHE", "m2": "", "apertura": "20/03/2019"}, {"no": 162, "formato": "CDT", "brand": "CDT", "ceco": "669607", "nombre": "DIST. ITALIKA PUERTO BARRIOS", "m2": "", "apertura": "26/11/2016"}, {"no": 163, "formato": "CDT", "brand": "CDT", "ceco": "664778", "nombre": "DIST. ITALIKA LAS CRUCES", "m2": "", "apertura": "20/03/2019"}, {"no": 164, "formato": "CDT", "brand": "CDT", "ceco": "669816", "nombre": "DIST. ITALIKA VRC COATEPEQUE", "m2": "", "apertura": "23/07/2017"}, {"no": 165, "formato": "CDT", "brand": "CDT", "ceco": "664583", "nombre": "DIST. ITALIKA EL ESTOR", "m2": "", "apertura": "20/03/2019"}];
+let view='dash', activeBrand=null, q='', chipBrand=null;
+
+function cnt(b){return locs.filter(l=>l.brand===b).length}
+
+function buildSidebarBrands(){
+  document.getElementById('brand-nav').innerHTML=BRANDS.map(b=>`
+    <div class="brand-btn" id="bnav-${b.key}"
+      style="--b-color:${b.color};--b-light:${b.light}"
+      onclick="setBrand('${b.key}')">
+      <div class="b-dot"></div>
+      <span class="b-label">${b.label}</span>
+      <span class="b-cnt">${cnt(b.key)}</span>
+    </div>`).join('');
+}
+
+function setView(v){
+  view=v; activeBrand=null; chipBrand=null; q='';
+  document.getElementById('searchInp').value='';
+  document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.brand-btn').forEach(n=>n.classList.remove('active'));
+  document.getElementById('nav-'+v).classList.add('active');
+  document.getElementById('topbar-title').textContent=v==='dash'?'Dashboard':'Todos los puntos de contacto';
+  render();
+}
+
+function setBrand(b){
+  view='brand'; activeBrand=b; chipBrand=null; q='';
+  document.getElementById('searchInp').value='';
+  document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.brand-btn').forEach(n=>n.classList.remove('active'));
+  document.getElementById('bnav-'+b).classList.add('active');
+  const cfg=BRANDS.find(x=>x.key===b);
+  document.getElementById('topbar-title').textContent=cfg?cfg.label:b;
+  render();
+}
+
+function openMaps(nombre){
+  window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(nombre+' Guatemala'),'_blank');
+}
+
+function fmtBadge(formato){
+  const f=FMT[formato]||{color:'#888',light:'#eee',label:formato,logo:null};
+  const logoHtml=f.logo?`<img src="${L[f.logo]}" class="fmt-logo" alt="">`:'';
+  const m2Html=f.m2range?`<span style="margin-left:5px;font-size:10px;opacity:.75;font-weight:500">${f.m2range}</span>`:'';
+  return `<span class="fmt-badge" style="background:${f.light};color:${f.color}">${logoHtml}${f.label}${m2Html}</span>`;
+}
+
+function tableRows(arr){
+  if(!arr.length) return '<div class="empty">Sin resultados.</div>';
+  return `<div class="tbl-scroll"><table>
+    <thead><tr>
+      <th>#</th><th>Nombre</th><th>Formato</th><th>m²</th><th>CECO</th><th>Apertura</th><th></th>
+    </tr></thead>
+    <tbody>${arr.map(l=>`<tr>
+      <td style="color:var(--text3);font-size:11px">${l.no}</td>
+      <td style="font-weight:500">${l.nombre}</td>
+      <td>${fmtBadge(l.formato)}</td>
+      <td>${l.m2?`<span class="m2-tag">${l.m2} m²</span>`:'—'}</td>
+      <td style="font-family:monospace;font-size:11.5px;color:var(--text2)">${l.ceco||'—'}</td>
+      <td style="font-size:11.5px;color:var(--text3)">${l.apertura||'—'}</td>
+      <td><button class="maps-btn" onclick="openMaps('${l.nombre.replace(/'/g,"\'")}')">📍 Maps</button></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function filterLocs(){
+  let arr=locs;
+  if(view==='brand'&&activeBrand) arr=arr.filter(l=>l.brand===activeBrand);
+  if(chipBrand) arr=arr.filter(l=>l.brand===chipBrand);
+  if(q) arr=arr.filter(l=>l.nombre.toLowerCase().includes(q)||l.ceco.includes(q));
+  return arr;
+}
+
+function toggleChip(b){
+  chipBrand=chipBrand===b?null:b;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  if(chipBrand) document.getElementById('chip-'+b)?.classList.add('on');
+  refreshTable();
+}
+
+function refreshTable(){
+  const filtered=filterLocs();
+  document.getElementById('cnt-badge').textContent=filtered.length+' puntos';
+  const inner=document.getElementById('tbl-inner');
+  const foot=document.getElementById('tbl-foot');
+  if(inner) inner.innerHTML=tableRows(filtered);
+  if(foot) foot.querySelector('span').textContent=filtered.length+' de '+locs.length+' puntos';
+}
+
+function renderAll(){
+  chipBrand=null;
+  const filtered=filterLocs();
+  document.getElementById('cnt-badge').textContent=filtered.length+' puntos';
+  const chipsHtml=BRANDS.map(b=>`<span class="chip" id="chip-${b.key}" onclick="toggleChip('${b.key}')">${b.label.split(' ')[0]} (${cnt(b.key)})</span>`).join('');
+  document.getElementById('content').innerHTML=`
+    <div class="tbl-wrap">
+      <div class="tbl-head">
+        <span class="tbl-head-title">Ubicaciones</span>
+        <div class="chips">${chipsHtml}</div>
+      </div>
+      <div id="tbl-inner">${tableRows(filtered)}</div>
+      <div class="tbl-foot" id="tbl-foot">
+        <span>${filtered.length} de ${locs.length} puntos</span>
+        <span>Toca Maps para navegar</span>
+      </div>
+    </div>`;
+}
+
+function renderBrand(){
+  chipBrand=null;
+  const filtered=filterLocs();
+  document.getElementById('cnt-badge').textContent=filtered.length+' puntos';
+  const fmtGroups={};
+  filtered.forEach(l=>{
+    if(!fmtGroups[l.formato]) fmtGroups[l.formato]=[];
+    fmtGroups[l.formato].push(l);
+  });
+  let html='';
+  Object.entries(fmtGroups).forEach(([fmt,arr])=>{
+    const f=FMT[fmt]||{color:'#888',label:fmt,logo:null};
+    const logoHtml=f.logo?`<img src="${L[f.logo]}" class="sect-logo" alt="">`:'';
+    html+=`<div class="tbl-wrap" style="margin-bottom:14px">
+      <div class="sect-head" style="--sc:${f.color}">
+        ${logoHtml}
+        <span class="sect-name">${f.label}</span>
+        <span class="sect-cnt">${arr.length} puntos</span>
+      </div>
+      ${tableRows(arr)}
+    </div>`;
+  });
+  document.getElementById('content').innerHTML=html||'<div class="empty">Sin resultados.</div>';
+}
+
+function parseDate(s){
+  if(!s) return new Date(0);
+  const p=s.split('/');
+  return p.length===3?new Date(+p[2],+p[1]-1,+p[0]):new Date(0);
+}
+
+function renderDash(){
+  const total=locs.length;
+  const c={};
+  BRANDS.forEach(b=>c[b.key]=cnt(b.key));
+  const maxC=Math.max(...Object.values(c));
+
+  // STAT CARDS
+  const statCards=[
+    {n:total,        l:'Total puntos GT',  color:'#E8251A', logo:null,      logo2:null,  sub:'Red nacional activa'},
+    {n:c.EKT,        l:'Elektra / GT01 + Banco Azteca',   color:'#E8251A', logo:'elektra', logo2:'baz', sub:'500 a 1,800 m²'},
+    {n:c.BAZ,        l:'Banco Azteca',     color:'#1E8B45', logo:'baz',     logo2:null,  sub:'BAZ + VIP'},
+    {n:c.ITK+c.CDT,  l:'Italika / CDT + Banco Azteca',   color:'#1A3A8F', logo:'itk',     logo2:'baz', sub:'Propios + Distribuidores'},
+    {n:c.BDR,        l:'Bodega de Remates + Banco Azteca',color:'#C2410C', logo:null,     logo2:'baz',  sub:'Liquidación y remates'},
+  ];
+  const statsHtml=`<div class="stats-grid">${statCards.map(s=>`
+    <div class="stat-card" style="--c:${s.color}">
+      <div class="stat-logos">
+        ${s.logo?`<img src="${L[s.logo]}" class="stat-logo-img" alt="">`:''}
+        ${s.logo2?`<span class="stat-logo-sep">+</span><img src="${L[s.logo2]}" class="stat-logo-img stat-logo-img2" alt="">`:''}
+      </div>
+      <div class="stat-n">${s.n}</div>
+      <div class="stat-l">${s.l}</div>
+      ${s.sub?`<div class="stat-sub">${s.sub}</div>`:''}
+    </div>`).join('')}</div>`;
+
+  // BAR CHART
+  const barHtml=`<div class="chart-card">
+    <div class="chart-ttl">Distribución por marca</div>
+    <div class="bar-list">${BRANDS.map(b=>`
+      <div class="bar-row">
+        <div class="bar-lbl">${b.label.split(' ')[0]}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c[b.key]/maxC*100)}%;background:${b.color}"></div></div>
+        <div class="bar-val">${c[b.key]}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+
+  // DONUT
+  const donutHtml=`<div class="chart-card">
+    <div class="chart-ttl">Composición general</div>
+    <div class="donut-wrap">
+      <canvas id="dc" width="110" height="110"></canvas>
+      <div class="d-legend">${BRANDS.map(b=>`
+        <div class="d-item">
+          <div class="d-dot" style="background:${b.color}"></div>
+          <span>${b.label.split(' ')[0]}</span>
+          <span class="d-num">${c[b.key]}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+
+  // TOP 5 APERTURAS
+  const top5=[...locs].sort((a,b)=>parseDate(b.apertura)-parseDate(a.apertura)).slice(0,5);
+  const rankClass=['r1','r2','r3','',''];
+  const top5Html=`<div class="top5-card">
+    <div class="top5-head">
+      <span class="top5-ttl">Top 5 últimas aperturas</span>
+      <span class="top5-badge">MÁS RECIENTES</span>
+    </div>
+    ${top5.map((l,i)=>{
+      const f=FMT[l.formato]||{color:'#888',light:'#eee',label:l.formato};
+      return `<div class="top5-row">
+        <div class="top5-rank ${rankClass[i]}">${i+1}</div>
+        <div class="top5-info">
+          <div class="top5-name">${l.nombre}</div>
+          <div class="top5-meta">
+            <span class="top5-date">📅 ${l.apertura}</span>
+            ${l.m2?`<span class="top5-m2">${l.m2} m²</span>`:''}
+            <span class="top5-fmt" style="background:${f.light};color:${f.color}">${f.label}</span>
+          </div>
+        </div>
+        <button class="top5-btn" onclick="openMaps('${l.nombre.replace(/'/g,"\'")}')">📍 Maps</button>
+      </div>`;
+    }).join('')}
+  </div>`;
+
+  document.getElementById('content').innerHTML=statsHtml+`<div class="charts-row">${barHtml}${donutHtml}</div>`+top5Html;
+  document.getElementById('cnt-badge').textContent='165 puntos';
+
+  // Draw donut
+  requestAnimationFrame(()=>{
+    const cv=document.getElementById('dc');
+    if(!cv) return;
+    const ctx=cv.getContext('2d');
+    let ang=-Math.PI/2;
+    BRANDS.forEach(b=>{
+      const sl=(c[b.key]/total)*Math.PI*2;
+      ctx.beginPath();ctx.moveTo(55,55);ctx.arc(55,55,48,ang,ang+sl);ctx.closePath();
+      ctx.fillStyle=b.color;ctx.fill();
+      ang+=sl;
+    });
+    ctx.beginPath();ctx.arc(55,55,30,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();
+    ctx.fillStyle='#1A1A1A';ctx.font='bold 16px Space Grotesk,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(total,55,50);
+    ctx.fillStyle='#9E9E9E';ctx.font='9px Inter,sans-serif';ctx.fillText('puntos',55,64);
+  });
+}
+
+function render(){
+  if(view==='dash'){renderDash();return}
+  if(view==='brand'){renderBrand();return}
+  renderAll();
+}
+
+document.getElementById('searchInp').addEventListener('input',e=>{
+  q=e.target.value.toLowerCase();
+  if(view==='dash') return;
+  if(view==='brand'){renderBrand();return}
+  refreshTable();
+});
+
+buildSidebarBrands();
+render();
+</script>
+</body>
+</html>
